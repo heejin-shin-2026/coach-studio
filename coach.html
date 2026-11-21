@@ -16,8 +16,122 @@
 @media(max-width:720px){:root{--toolbar:105px}.demo-bar{position:relative;padding:10px 14px;min-height:0;gap:8px;justify-content:space-between}.role-switch button{padding:5px 10px;font-size:10px}.demo-select{font-size:9px}.demo-select select{max-width:115px;font-size:10px}.demo-right{margin:0;flex:1 0 100%;justify-content:space-between;border-top:1px solid #e2e8d7;padding-top:7px;gap:5px}.clock-text{font-size:10px}.demo-right .btn{font-size:10px;padding:5px 7px}.demo-right .btn .icon{width:12px;height:12px}.shell{display:block}.sidebar{position:static;height:auto;padding:17px 18px 0;border:0;border-bottom:1px solid var(--line)}.sidebar .brand{margin:0 0 17px}.brandmark{width:27px;height:29px}.wordmark{font-size:26px}.sidebar .brand-caption{display:none}.workspace,.nav-caption,.sidebar-bottom{display:none}.nav{display:flex;gap:22px;overflow:auto}.nav-button{padding:10px 0;border-radius:0;border-bottom:2px solid transparent;font-size:11px;gap:6px}.nav-button.active{background:none;border-bottom-color:#65894a}.nav-button .icon{width:14px;height:14px}.nav-count{font-size:9px;line-height:17px;min-width:17px}.topbar{height:43px;padding-inline:18px;border:0;background:var(--bg)}.breadcrumb{font-size:10px;gap:8px}.main{padding:12px 17px 25px}.page-heading{margin-bottom:20px;align-items:flex-start;gap:10px}.page-heading h1{font-size:24px;letter-spacing:-.9px;line-height:1.45}.page-heading p{font-size:11px;line-height:1.85;margin-top:8px}.page-heading .eyebrow{font-size:8px}.heading-actions .btn{font-size:10px;padding:8px}.heading-actions{gap:6px}.stats{grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px}.stat{padding:14px 16px}.stat-top{font-size:11px}.stat strong{font-size:29px}.stat-note{font-size:10px}.grid,.details-grid,.stack{gap:17px}.grid>.stack:last-child{grid-template-columns:1fr}.card-head{padding:19px 18px 14px}.card-title h2{font-size:14px}.card-head small{font-size:9px}.card-body{padding:0 18px 19px}.card-body.pad{padding-top:18px}.card-foot{padding:11px 18px;font-size:10px}.task-list{padding-inline:18px}.task-row{padding:16px 0;gap:10px}.task-text strong{font-size:12px}.task-text p{font-size:10px}.task-symbol{width:28px;height:28px}.task-row .btn.small{font-size:10px;padding:6px 8px}.task-row .btn .icon{display:none}.guide-banner{padding:13px;gap:10px;margin-bottom:18px}.guide-banner .btn{font-size:10px;padding:7px}.guide-banner strong{font-size:11px}.guide-banner p{font-size:10px}.client-shell{padding:22px 17px}.client-header{margin-bottom:16px;gap:12px}.client-header .brand-caption{font-size:8px}.client-welcome{font-size:9px}.client-welcome strong{font-size:11px}.client-nav{gap:23px;margin-bottom:20px}.client-nav button{font-size:11px;padding:10px 0}.customer-hero{padding:24px 22px;margin-bottom:18px}.customer-hero h1{font-size:24px;max-width:230px}.customer-hero p{font-size:11px;max-width:235px}.hero-art{width:120px;height:120px;right:-10px;top:24px;opacity:.5}.client-grid{grid-template-columns:1fr;gap:17px}.journey-strip{gap:5px;margin-block:16px 19px}.journey-step span{font-size:9px}.next-step{padding:18px}.next-step h3{font-size:19px}.next-step p{font-size:12px}.form-grid{grid-template-columns:1fr}.form-grid .wide{grid-column:auto}.field input,.field textarea,.field select{font-size:14px}.field-label{font-size:12px}.slot-grid{grid-template-columns:repeat(3,1fr)}.slot-button{font-size:12px}.table-toolbar{padding:15px 17px;flex-wrap:wrap}.search{max-width:none;font-size:13px}th,td{padding:13px 17px}.sms-item{padding:14px}.sms-item p{font-size:12px}.settings-grid{gap:17px}.detail-heading{gap:10px}.detail-heading h1{font-size:23px}.detail-heading .avatar{width:39px;height:39px;font-size:14px}.detail-heading p{font-size:11px}.details-grid .tabs{gap:18px}.tabs button{font-size:11px}.footer{font-size:9px;gap:15px;margin-top:22px}.footer>span:first-child{max-width:285px}.modal-head{padding:18px 19px 14px}.modal-head h2{font-size:16px}.modal-body{padding:19px}.modal-actions .btn{font-size:11px}.text-content{padding:14px;font-size:12px}.phone{display:none}.message-q{padding:16px}.message-answer{padding:16px}.btn{font-size:12px}.btn.small{font-size:11px}.workflow-item p{font-size:11px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition:none!important;scroll-behavior:auto!important}}
 @media print{.demo-bar,.sidebar,.topbar,.client-nav,.heading-actions,.btn,.toast{display:none!important}.shell,.grid,.details-grid,.client-grid{display:block}.main,.client-shell{padding:0;max-width:none}.card{break-inside:avoid;margin-bottom:15px}.text-content{max-height:none}}
+
+/* ===== 고객 페이지 v2 ===== */
+.cv2 main{max-width:760px;margin:0 auto}
+.cv2 .client-nav button{position:relative}
+.nav-count{display:inline-grid;place-items:center;min-width:17px;height:17px;padding:0 5px;margin-left:6px;border-radius:9px;background:var(--orange);color:#fff;font-size:10px;font-weight:700;vertical-align:1px}
+.now-card{background:var(--forest);color:#f3f6ec;border-radius:18px;padding:24px 26px 22px;margin-bottom:24px}
+.now-card .eyebrow{color:#c9d6b4}
+.now-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.now-card h1{font-size:23px;line-height:1.45;letter-spacing:-.6px;margin:10px 0 18px;color:#fff}
+.phase-dots{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.phase-dots i{height:4px;border-radius:4px;background:#ffffff2e}
+.phase-dots i.done{background:#dbe5be}.phase-dots i.current{background:#fff}
+.owner{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;padding:4px 9px;border-radius:20px;white-space:nowrap}
+.owner .icon{width:12px;height:12px}
+.owner.me{background:var(--lime);color:var(--forest)}
+.owner.coach{background:var(--orange-bg);color:var(--orange)}
+.owner.done{background:var(--sage);color:#5c7a48}
+.owner.later{background:#f1f3ee;color:#9aa58f}
+.now-card .owner.coach{background:#fbf0e2}
+.phase-list{list-style:none;margin:0;padding:0}
+.phase{display:grid;grid-template-columns:34px 1fr;gap:14px}
+.phase-rail{display:flex;flex-direction:column;align-items:center}
+.phase-rail span{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;background:#fff;border:1.5px solid var(--line);color:#9aa58f;flex:none}
+.phase-rail::after{content:"";flex:1;width:2px;background:var(--line);margin:4px 0}
+.phase:last-child .phase-rail::after{display:none}
+.phase.done .phase-rail span{background:var(--sage);border-color:#cfdcbc;color:#5c7a48}
+.phase.done .phase-rail span .icon{width:14px;height:14px}
+.phase.current .phase-rail span{background:var(--forest);border-color:var(--forest);color:#fff}
+.phase-body{padding:3px 0 26px;min-width:0}
+.phase-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.phase-head h2{font-size:17px;letter-spacing:-.4px;margin:0}
+.phase.later .phase-head h2{color:#9aa58f}
+.phase-summary{font-size:13px;color:var(--muted);margin:6px 0 0}
+.phase-summary strong{color:var(--ink)}
+.phase-content{margin-top:14px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px}
+.phase.current .phase-content{border-color:#cfdcbc;box-shadow:0 4px 18px #2d47250a}
+.phase.done .phase-content{background:transparent;border:0;padding:8px 0 0}
+.phase-more,.mini{margin-top:10px}
+.phase-more summary,.mini summary{cursor:pointer;font-size:12px;color:#6a8653}
+.phase-more>.prep-row{margin-top:8px}
+.prep-row{padding:14px 0;border-bottom:1px solid #eef2e8}
+.prep-row:first-child{padding-top:0}.prep-row:last-child{border:0;padding-bottom:0}
+.prep-title{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700}
+.prep-row p{font-size:12px;color:var(--muted);margin:5px 0 0;line-height:1.7}
+.prep-row.later .prep-title{color:#9aa58f}
+.prep-row .btn,.prep-row .inline-form{margin-top:12px}
+.inline-form .field{margin-bottom:12px}
+.fine{font-size:11.5px;color:var(--muted);margin:10px 0 0;line-height:1.7}
+.phase-content .actions{margin-top:12px}
+.chat-teaser{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:var(--sage);border:1px solid #dde6ce;border-radius:14px;padding:16px 18px;margin:6px 0 10px;color:var(--ink);cursor:pointer;font:inherit}
+.chat-teaser:hover{border-color:#c9d6b4}
+.chat-teaser>span{flex:1;min-width:0}
+.chat-teaser strong{display:block;font-size:13px}
+.chat-teaser em{display:block;font-style:normal;font-size:12px;color:var(--muted);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chat{display:flex;flex-direction:column}
+.chat-head{padding:22px 24px 16px;border-bottom:1px solid var(--line)}
+.chat-head h1{font-size:19px;margin:0 0 6px;letter-spacing:-.5px}
+.chat-head p{font-size:12px;color:var(--muted);margin:0;line-height:1.7}
+.chat-log{padding:20px 24px;display:flex;flex-direction:column;gap:12px;min-height:240px;max-height:56vh;overflow:auto;background:#fafbf8}
+.msg{max-width:82%;font-size:13px;line-height:1.7}
+.msg p{margin:0;white-space:pre-wrap}
+.msg-meta{font-size:10.5px;color:#9aa58f;margin-bottom:4px;display:flex;align-items:center;gap:4px}
+.msg-meta .icon{width:12px;height:12px}
+.msg.me{align-self:flex-end;background:var(--forest);color:#fff;border-radius:14px 14px 4px 14px;padding:10px 14px}
+.msg.me .msg-meta{color:#c9d6b4;margin:4px 0 0;justify-content:flex-end}
+.msg.coach{align-self:flex-start;background:#fff;border:1px solid var(--line);border-radius:14px 14px 14px 4px;padding:10px 14px}
+.msg.coach .src{font-weight:700;color:#6a8653}.msg.coach .src.faq{color:var(--forest)}
+.msg.notice{align-self:center;max-width:92%;background:#f1f4ec;border-radius:10px;padding:9px 13px;font-size:12px;color:#5f6f55}
+.msg.pending{align-self:flex-start;display:flex;align-items:center;gap:6px;font-size:12px;color:var(--orange);background:var(--orange-bg);border-radius:10px;padding:8px 12px}
+.msg.pending .icon{width:13px;height:13px}
+.chat-input{padding:14px 18px 18px;border-top:1px solid var(--line);background:#fff}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.chips .chip{border-radius:20px}
+.chat-row{display:flex;gap:10px;align-items:flex-end}
+.chat-row textarea{flex:1;min-width:0;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font:inherit;font-size:13px;resize:vertical}
+@media(max-width:640px){.now-card{padding:20px}.now-card h1{font-size:20px}.phase{grid-template-columns:28px 1fr;gap:10px}.phase-rail span{width:26px;height:26px}.chat-log{padding:16px}.msg{max-width:90%}.chat-row{flex-direction:column;align-items:stretch}}
+.phase.done .phase-content{padding-top:0}
+.phase.done .phase-content>.actions:first-child{margin-top:10px}
+.chips .chip{border:1px solid var(--line);background:#fff;padding:6px 12px}
+.chips .chip:hover{border-color:#c9d6b4;background:var(--sage)}
+
+.survey-intro{margin:0 0 14px}
+.survey-group{font-size:11px;font-weight:700;letter-spacing:.4px;color:#6a8653;margin:20px 0 10px;padding-top:14px;border-top:1px solid #eef2e8}
+.survey-group:first-of-type{margin-top:0;padding-top:0;border-top:0}
+.opt-field{border:0;padding:0;margin:0 0 16px}
+.opt-field legend{width:100%;padding:0}
+.opt-grid{display:flex;flex-wrap:wrap;gap:7px}
+.opt{display:inline-flex;align-items:center;gap:7px;border:1px solid #dfe6d5;border-radius:10px;padding:8px 12px;font-size:12px;color:var(--ink);cursor:pointer;background:#fff}
+.opt-field .opt input[type=radio],.opt-field .opt input[type=checkbox]{width:auto;flex:none;accent-color:#3f6a4a;margin:0;padding:0;border:0}
+.opt span{line-height:1.5}
+.inline-form .field-label .meta{flex:none;white-space:nowrap}
+.opt:has(input:checked){border-color:#9db884;background:var(--sage)}
+.opt.other{gap:8px}.opt-field .opt.other input{border:0;border-bottom:1px solid #dfe6d5;border-radius:0;padding:2px 0;font:inherit;font-size:12px;width:140px;outline:none}
+@media(max-width:640px){.opt{flex:1 1 calc(50% - 7px)}.opt.other{flex-basis:100%}.opt.other input{flex:1;width:auto}}
+.form-error{font-size:12px;color:var(--red);background:#fbeeeb;border-radius:8px;padding:9px 12px;margin:10px 0 0}
+.due{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--forest);background:var(--sage);border-radius:9px;padding:8px 12px;margin:0 0 14px}.due .icon{width:13px;height:13px}.due.over{color:var(--red);background:#fbeeeb}
+
+.coach-now{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin:4px 0 22px}
+.coach-now-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.coach-now>strong{display:block;font-size:17px;letter-spacing:-.4px;margin:8px 0 14px;color:var(--ink)}
+.phase-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.phase-steps div{display:flex;flex-direction:column;gap:7px;font-size:11px;color:#9aa58f}
+.phase-steps i{display:block;height:4px;border-radius:4px;background:#e8eddf}
+.phase-steps .done i{background:#9db884}.phase-steps .done{color:#5c7a48}
+.phase-steps .current i{background:var(--forest)}.phase-steps .current{color:var(--forest);font-weight:700}
+.owner.client{background:#eef2f7;color:#5a6b80}
+.owner.urgent{background:#fbeeeb;color:var(--red)}
+.owner.now{background:var(--forest);color:#fff}
+.coach-phases .phase-body{padding-bottom:20px}
+.coach-phases .phase-content{padding:4px 16px}
+.coach-phases .prep-row{padding:13px 0}
+.coach-phases .prep-row:first-child{padding-top:13px}
+.coach-phases .phase.done .phase-content{padding:4px 0}
+.coach-phases .prep-row .actions{margin-top:10px}
+.role-link{display:inline-flex;align-items:center;gap:6px;padding:6px 13px;border:1px solid #dce4d2;background:#fff;border-radius:9px;font-size:11px;font-weight:700;color:#365736;text-decoration:none}.role-link:hover{background:#e7eddf}.role-now{font-size:11px;font-weight:700;color:#365736;padding:6px 4px}
 </style>
-<style>.role-switch{display:none!important}</style>
 </head>
 <body>
 <svg class="svg-defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
@@ -41,10 +155,7 @@
 <a href="#main" class="skip">본문으로 바로가기</a>
 <header class="demo-bar" aria-label="시연 제어 도구">
   <div class="demo-label">INTERACTIVE DEMO</div>
-  <div class="role-switch" role="group" aria-label="시연 화면 전환">
-    <button type="button" data-role="coach" class="active" aria-pressed="true"><svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg>코치 콘솔</button>
-    <button type="button" data-role="client" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg>고객 페이지</button>
-  </div>
+  <div class="role-switch-static"><span class="role-now">코치 콘솔</span><a class="role-link" href="client.html" target="_blank" rel="noopener">고객 페이지 열기 ↗</a></div>
   <label class="demo-select">시연 고객 <select id="demo-client" aria-label="시연 고객 선택"></select></label>
   <div class="demo-right"><time class="clock-text" id="clock-label"></time><span class="save-label" id="save-state"></span><div class="actions"><button type="button" class="btn small quiet" data-action="clock"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg>시간 시연</button><button type="button" class="btn small quiet" data-action="guide"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg>가이드</button></div></div>
 </header>
@@ -54,6 +165,26 @@
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 <noscript><p style="padding:30px;text-align:center">이 시연을 사용하려면 브라우저의 JavaScript를 켜 주세요.</p></noscript>
 
+<script>const PAGE_ROLE='coach';</script>
+<script>
+/* 사전 설문 문항 — Google Form '코칭 사전 설문지' 기준 (이름은 고객 기록에 있어 생략) */
+const SURVEY_Q=[
+ {key:'email',short:'이메일',group:'기본 정보',label:'이메일 주소',type:'email',required:true,help:'기입해 주신 주소로 진단지가 발송됩니다. 정확하게 기입되었는지 한 번 더 확인해 주세요.'},
+ {key:'gender',short:'성별',group:'기본 정보',label:'성별',type:'radio',options:['남성','여성'],required:true},
+ {key:'ageGroup',short:'연령대',group:'기본 정보',label:'연령대',type:'radio',options:['10대','20대 초반','20대 중~후반','30대 초반','30대 중~후반','40대 이상'],required:true},
+ {key:'program',short:'프로그램',group:'기본 정보',label:'신청하신 프로그램',type:'radio',options:['Basic A (진단없음, 60분)','Basic B (버크만 진단, 60분)','Basic C (태니지먼트 강점 진단, 60분)','Premium (버크만 + 태니지먼트 강점 진단, 120분)'],required:true},
+ {key:'topics',short:'코칭 주제',group:'코칭 주제',label:'코칭에서 다루고 싶은 주제를 선택해 주세요. (복수 선택 가능, 해당하지 않는 경우 직접 입력)',type:'checkbox',options:['강점','진로/적성','삶의 목표','대인관계','스트레스 관리','자기이해'],other:'topicsOther',required:true},
+ {key:'tried',group:'나누고 싶은 이야기',label:'지금까지 이 문제를 해결하기 위해 시도해 본 것이 있다면 간단히 적어주세요.',type:'area'},
+ {key:'hardest',group:'나누고 싶은 이야기',label:'이 문제와 관련해 가장 힘들었던 점이 있다면 무엇일까요?',type:'area'},
+ {key:'focus',short:'집중할 이야기',group:'나누고 싶은 이야기',label:'이 문제와 관련해 이번 코칭에서 집중적으로 나누고 싶은 이야기가 있다면 알려주세요.',type:'area',required:true},
+ {key:'expectation',short:'기대하는 변화',group:'나누고 싶은 이야기',label:'코칭이 끝났을 때, 어떤 변화나 결과를 기대하시나요?',type:'area',required:true},
+ {key:'myEffort',group:'나누고 싶은 이야기',label:'이번 코칭을 효과적으로 진행하기 위해 고객님께서 노력해 주셔야 할 부분이 있다면 무엇일까요?',type:'area'},
+ {key:'requestToCoach',group:'나누고 싶은 이야기',label:'이번 코칭을 효과적으로 진행하기 위해 코치에게 요청하고 싶은 부분이 있으시다면 무엇일까요?',type:'area'}];
+const leadText=hours=>hours>=24&&hours%24===0?'세션 '+(hours/24)+'일 전':'세션 '+hours+'시간 전';
+const SURVEY_LEGACY=[['현재 고민','concern'],['코칭 목표','goal'],['기대하는 변화','expectation'],['이전 코칭 경험','experience'],['미리 전할 이야기','note']];
+function surveyTopics(a){return [a?.topics,a?.topicsOther].filter(v=>v&&String(v).trim()).join(', ');}
+function surveyMissing(a){return SURVEY_Q.filter(q=>q.required&&!(q.type==='checkbox'?surveyTopics(a):String(a?.[q.key]??'').trim())).map(q=>q.short||q.label);}
+</script>
 <script>
 'use strict';
 /* Offline demo domain model. No requests, integrations, credentials, or remote assets. */
@@ -98,13 +229,13 @@ const Model = (() => {
   }
   function seed(){
     const now=baseTime();
-    const s={schema:3,runId:'run-'+Date.now()+'-'+Math.random().toString(36).slice(2,7),seq:100,now,settings:{duration:60,buffer:15,leadHours:2,reminder1:24,reminder2:2,diagnosisHours:24,noShowMin:10,openHour:9,closeHour:18,failNextSms:false},clients:[],sms:[],audit:[],faq:[
+    const s={schema:3,runId:'run-'+Date.now()+'-'+Math.random().toString(36).slice(2,7),seq:100,now,settings:{duration:60,buffer:15,leadHours:24,bookLeadDays:3,surveyHours:48,reminder1:24,reminder2:2,diagnosisHours:24,noShowMin:10,openHour:9,closeHour:18,failNextSms:false},clients:[],sms:[],audit:[],faq:[
       {id:'faq-prep',question:'코칭 전에 무엇을 준비하면 좋을까요?',keywords:'준비물,준비,준비할',answer:'조용히 이야기할 수 있는 공간과 메모할 도구를 준비해 주세요. 미리 작성한 사전 설문과 이번 코칭에서 다루고 싶은 질문을 돌아보시면 도움이 됩니다.',active:true,source:null},
-      {id:'faq-online',question:'온라인 코칭은 어떻게 입장하나요?',keywords:'온라인,입장,접속',answer:'예약·일정 화면에서 세션 정보와 Meet 접속 안내를 확인해 주세요. 이번 시연에서는 접속 버튼을 누르면 입장 의사만 코치에게 전달되며 실제 회의는 열리지 않습니다.',active:true,source:null}
+      {id:'faq-online',question:'온라인 코칭은 어떻게 입장하나요?',keywords:'온라인,입장,접속',answer:'나의 여정의 ④ 코칭 세션에서 세션 정보와 Meet 접속 안내를 확인해 주세요. 이번 시연에서는 접속 버튼을 누르면 입장 의사만 코치에게 전달되며 실제 회의는 열리지 않습니다.',active:true,source:null}
     ]};
     const names=[['김민지','커리어 방향 찾기'],['박서연','커리어 전환'],['이지훈','프리랜서 성장'],['최도윤','리더십 코칭'],['정하늘','실행 계획 점검'],['한유진','강점 발견']];
     s.clients=names.map((n,i)=>{const c=createClient('c'+(i+1),...n,'010-0000-'+String(1001+i));c.firstReply=true;c.linkIssued=true;c.createdAt=now;return c;});
-    const sampleAnswers={concern:'다음 커리어 방향을 정하고 싶어요.',goal:'내 강점을 바탕으로 실행할 선택지를 찾고 싶어요.',expectation:'이번 달에 실천할 첫 단계를 정하고 싶어요.',experience:'처음이에요',note:''};
+    const sampleAnswers={email:'client@example.com',gender:'여성',ageGroup:'30대 초반',program:'Basic B (버크만 진단, 60분)',topics:'강점, 진로/적성',topicsOther:'',tried:'커리어 관련 책을 읽고 선배와 상담해 봤어요.',hardest:'선택지가 많아 우선순위를 정하기 어려워요.',focus:'다음 커리어 방향을 정하고 싶어요.',expectation:'이번 달에 실천할 첫 단계를 정하고 싶어요.',myEffort:'세션 전에 리포트를 미리 읽어 볼게요.',requestToCoach:''};
     function prepared(i,days,hour){const c=s.clients[i];c.survey={draft:copy(sampleAnswers),answers:copy(sampleAnswers),submittedAt:now-HOUR};c.paid=true;c.paidAt=now-HOUR;const a={id:'appt-'+(++s.seq),start:at(dateKey(now+days*DAY),hour),duration:60,status:'scheduled',version:1,meet:'demo-'+c.id+'-'+s.seq,attendance:'unknown',joinSignal:false,diagnosisDecision:null,diagnosisAlert:false,noShowCandidate:false,noShowResolved:false};c.appointments.push(a);return c;}
     prepared(1,2,'11:00');
     const c3=prepared(2,0,'14:00');c3.dispatchedAt=now-HOUR;
@@ -117,18 +248,19 @@ const Model = (() => {
     return reconcile(s);
   }
   function tasks(s){const list=[];for(const c of s.clients){const a=active(c),last=latest(c);const push=(key,title,detail,kind='normal')=>list.push({id:c.id+':'+key,cid:c.id,title,detail,kind});
-    if(!c.firstReply)push('first','크몽 첫 문의 응답','크몽에서 직접 응대 후 완료로 표시해 주세요.');
-    if(!c.linkIssued)push('link','고객 전용 링크 만들기','고객의 예약·설문·문의 페이지를 준비해 주세요.');
-    if(a&&!c.paid)push('payment','크몽 결제 확인','실제 결제 내역 확인 후 상태를 기록해 주세요.');
-    if(c.paid&&!c.dispatchedAt)push('dispatch','버크만 발송','외부에서 직접 발송한 뒤 완료를 기록해 주세요.');
-    if(a&&a.diagnosisAlert&&!c.diagnosisAt&&!a.diagnosisDecision)push('diagnosis','진단 미완료 · 세션 임박','진행 유지 또는 일정 변경을 코치가 결정해 주세요.','urgent');
-    if(a&&a.rescheduleRequested)push('change','고객 일정 변경 요청',a.rescheduleRequested+' · 변경 일정을 확정해 주세요.','urgent');
-    if(c.diagnosisAt&&!c.report)push('report','리포트 업로드','진단 리포트를 등록하고 코칭 브리프를 준비해 주세요.');
-    if(c.report?.status==='review')push('brief','AI 브리프 검토','시연용 초안을 수정한 뒤 내부 브리프로 확정해 주세요.');
-    if(c.report?.status==='failed')push('report-fail','리포트 분석 실패','파일을 확인하고 분석을 다시 시연해 주세요.','urgent');
-    if(a?.noShowCandidate&&!a.noShowResolved)push('noshow','노쇼 의심 · 참석 확인','입장 의사만으로 참석을 확정하지 않습니다. 코치 확인이 필요해요.','urgent');
-    if(a?.joinSignal&&a.attendance==='unknown'&&!a.noShowCandidate)push('attendance','고객 입장 의사 확인','실제 참석 여부를 확인한 뒤 참석으로 기록해 주세요.');
-    if(last?.status==='completed'&&!c.reviewDone)push('review','크몽 후기 답변','크몽에서 직접 답변하고 완료로 표시해 주세요.');
+    if(!c.firstReply)push('first','① 크몽 첫 문의 응답','크몽에서 직접 응대 후 완료로 표시해 주세요.');
+    if(!c.linkIssued)push('link','① 고객 전용 링크 만들기','고객의 예약·설문·문의 페이지를 준비해 주세요.');
+    if(a&&!c.survey.submittedAt&&s.now>a.start-(s.settings.surveyHours??48)*HOUR&&s.now<a.start)push('survey-late','② 사전 설문 마감 경과','고객에게 설문 작성을 다시 안내하거나 세션 일정을 조율해 주세요.','urgent');
+    if(a&&!c.paid)push('payment','② 크몽 결제 확인','실제 결제 내역 확인 후 상태를 기록해 주세요.');
+    if(c.paid&&!c.dispatchedAt)push('dispatch','③ 버크만 검사 발송','외부에서 직접 발송한 뒤 완료를 기록해 주세요.');
+    if(a&&a.diagnosisAlert&&!c.diagnosisAt&&!a.diagnosisDecision)push('diagnosis','③ 검사 마감 경과 · 세션 임박','진행 유지 또는 일정 변경을 코치가 결정해 주세요.','urgent');
+    if(a&&a.rescheduleRequested)push('change','① 고객 일정 변경 요청',a.rescheduleRequested+' · 변경 일정을 확정해 주세요.','urgent');
+    if(c.diagnosisAt&&!c.report)push('report','③ 리포트 업로드','진단 리포트를 등록하고 코칭 브리프를 준비해 주세요.');
+    if(c.report?.status==='review')push('brief','③ AI 브리프 검토','시연용 초안을 수정한 뒤 내부 브리프로 확정해 주세요.');
+    if(c.report?.status==='failed')push('report-fail','③ 리포트 분석 실패','파일을 확인하고 분석을 다시 시연해 주세요.','urgent');
+    if(a?.noShowCandidate&&!a.noShowResolved)push('noshow','④ 노쇼 의심 · 참석 확인','입장 의사만으로 참석을 확정하지 않습니다. 코치 확인이 필요해요.','urgent');
+    if(a?.joinSignal&&a.attendance==='unknown'&&!a.noShowCandidate)push('attendance','④ 고객 입장 의사 확인','실제 참석 여부를 확인한 뒤 참석으로 기록해 주세요.');
+    if(last?.status==='completed'&&!c.reviewDone)push('review','④ 크몽 후기 답변','크몽에서 직접 답변하고 완료로 표시해 주세요.');
     for(const m of c.messages.filter(m=>m.status==='pending'))push('q-'+m.id,m.route==='direct'?'가격·환불 문의 직접 답변':'고객 문의 답변 승인',m.question,m.route==='direct'?'urgent':'normal');
   }return list.sort((a,b)=>(a.kind==='urgent'?0:1)-(b.kind==='urgent'?0:1));}
   function slots(s,cid,date){
@@ -138,11 +270,12 @@ const Model = (() => {
       const t=at(date,String(Math.floor(h/60)).padStart(2,'0')+':'+String(h%60).padStart(2,'0'));
       if(h<13*60&&h+s.settings.duration>12*60)continue;
       if(t<s.now+s.settings.leadHours*HOUR||t>s.now+30*DAY)continue;
+      if(dateKey(t)<dateKey(s.now+(s.settings.bookLeadDays??3)*DAY))continue; /* 결제·검사·코칭 준비 시간을 위해 최소 N일 뒤부터 */
       const collision=s.clients.some(c=>c.id!==cid&&c.appointments.some(a=>a.status==='scheduled'&&t<a.start+(a.duration+s.settings.buffer)*MIN&&t+(s.settings.duration+s.settings.buffer)*MIN>a.start));
       if(!collision)result.push(t);
     }return result;
   }
-  function brief(c){const a=c.survey.answers;return '[시연용 AI 브리프 · 실제 리포트를 분석한 결과가 아닙니다]\n\n1. 고객이 나누고 싶은 주제\n'+(a?.concern||c.topic)+'\n\n2. 이번 코칭의 목표\n'+(a?.goal||'고객과 함께 코칭 목표를 구체화합니다.')+'\n\n3. 확인할 질문\n이 고민이 특히 중요해진 계기는 무엇인가요?\n원하는 변화가 일어났다는 것을 어떻게 알아차릴 수 있을까요?\n\n4. 세션에서 합의할 다음 걸음\n'+(a?.expectation||'고객이 선택하는 실행 가능한 한 가지 행동을 정합니다.')+'\n\n※ 강점·진단 점수에 대한 해석은 실제 리포트를 확인한 코치가 보완해 주세요.';}
+  function brief(c){const a=c.survey.answers;return '[시연용 AI 브리프 · 실제 리포트를 분석한 결과가 아닙니다]\n\n1. 고객이 나누고 싶은 주제\n'+(surveyTopics(a)||a?.concern||c.topic)+(a?.program?'\n· 프로그램: '+a.program:'')+'\n\n2. 이번 코칭에서 집중할 이야기\n'+(a?.focus||a?.goal||'고객과 함께 코칭 목표를 구체화합니다.')+(a?.hardest?'\n· 가장 힘들었던 점: '+a.hardest:'')+(a?.tried?'\n· 시도해 본 것: '+a.tried:'')+'\n\n3. 확인할 질문\n이 고민이 특히 중요해진 계기는 무엇인가요?\n원하는 변화가 일어났다는 것을 어떻게 알아차릴 수 있을까요?\n\n4. 세션에서 합의할 다음 걸음\n'+(a?.expectation||'고객이 선택하는 실행 가능한 한 가지 행동을 정합니다.')+'\n\n※ 강점·진단 점수에 대한 해석은 실제 리포트를 확인한 코치가 보완해 주세요.';}
   function apply(state,action,actor={role:'coach'}){
     const s=copy(state),c=s.clients.find(c=>c.id===action.cid),who=actor.role==='client'?'고객':'코치';
     const customerActions=['BOOK','CANCEL','REQUEST_CHANGE','SURVEY_DRAFT','SURVEY_SUBMIT','DIAGNOSIS_DONE','ASK','JOIN_SIGNAL'];
@@ -163,7 +296,7 @@ const Model = (() => {
       case 'BOOK':{
         if(!c.linkIssued)fail('고객 전용 링크를 먼저 준비해 주세요.');
         if(a&&a.start<=s.now&&actor.role!=='coach')fail('시작 시간이 지난 예약은 코치에게 문의해 주세요.');
-        if(a&&a.start-s.now<s.settings.leadHours*HOUR&&actor.role!=='coach')fail('변경 마감 시간이 지났습니다. 코치에게 변경을 요청해 주세요.');
+        if(a&&a.start-s.now<s.settings.leadHours*HOUR&&actor.role!=='coach')fail('세션 1일 전이 지나 직접 변경할 수 없어요. 코치에게 변경을 요청해 주세요.');
         if(!slots(s,c.id,dateKey(action.start)).includes(action.start))fail('예약할 수 없는 시간입니다. 가능한 시간을 다시 선택해 주세요.');
         if(a?.start===action.start)fail('이미 같은 시간으로 예약되어 있습니다.');
         if(a){cancelScheduled(s,a);a.status='rescheduled';a.rescheduleRequested=null;}
@@ -173,13 +306,13 @@ const Model = (() => {
         planReminders(s,c,n);addLog(s,c.id,a?'예약 변경 · 기존 Meet와 예정 문자 종료, 새 일정 연결':'예약 확정 · 시연용 Meet 생성',who);break;
       }
       case 'CANCEL':{
-        if(!a)fail('취소할 예약이 없습니다.');if(actor.role!=='coach'&&a.start-s.now<s.settings.leadHours*HOUR)fail('취소 마감 시간이 지났습니다. 문의로 코치에게 요청해 주세요.');
+        if(!a)fail('취소할 예약이 없습니다.');if(actor.role!=='coach'&&a.start-s.now<s.settings.leadHours*HOUR)fail('세션 1일 전이 지나 직접 취소할 수 없어요. 코치에게 요청해 주세요.');
         cancelScheduled(s,a);a.status='cancelled';sms(s,c.id,'예약 취소',c.name+'님, '+dateKey(a.start)+' '+timeKey(a.start)+' 예약 취소가 기록되었습니다. 결제·환불은 코치가 크몽에서 별도로 확인합니다.');addLog(s,c.id,'예약 취소 · 기존 예정 문자 종료',who);break;
       }
       case 'REQUEST_CHANGE':if(!a)fail('변경을 요청할 예약이 없습니다.');if(!action.reason?.trim())fail('희망 일정과 변경 사유를 남겨 주세요.');a.rescheduleRequested=action.reason.trim();addLog(s,c.id,'고객 일정 변경 요청 접수',who);break;
       case 'SURVEY_DRAFT':c.survey.draft=copy(action.answers);addLog(s,c.id,'사전 설문 임시 저장',who);break;
       case 'SURVEY_SUBMIT':{
-        for(const key of ['concern','goal','expectation'])if(!action.answers?.[key]?.trim())fail('현재 고민, 코칭 목표, 기대하는 변화를 모두 입력해 주세요.');
+        {const miss=surveyMissing(action.answers);if(miss.length)fail('필수 항목을 입력해 주세요: '+miss.join(', '));}
         c.survey.draft=copy(action.answers);c.survey.answers=copy(action.answers);c.survey.submittedAt=s.now;
         if(c.report){c.report.surveyChanged=true;}
         addLog(s,c.id,'사전 설문 제출 · 코치가 응답을 확인할 수 있습니다.',who);break;
@@ -216,7 +349,7 @@ const Model = (() => {
       case 'TIME':if(!Number.isFinite(action.now)||action.now<s.now||action.now>s.now+365*DAY)fail('현재 이후의 유효한 시연 시간을 선택해 주세요.');s.now=action.now;addLog(s,null,'시연 시간을 이동했습니다.','시연');break;
       case 'SETTINGS':{
         const v=action.values;
-        const rules={duration:[20,180],buffer:[0,120],leadHours:[0,72],reminder1:[1,168],reminder2:[0.25,48],diagnosisHours:[1,168],noShowMin:[1,120],openHour:[0,22],closeHour:[1,24]};
+        const rules={duration:[20,180],buffer:[0,120],leadHours:[0,72],bookLeadDays:[0,14],surveyHours:[1,336],reminder1:[1,168],reminder2:[0.25,48],diagnosisHours:[1,168],noShowMin:[1,120],openHour:[0,22],closeHour:[1,24]};
         for(const[k,[lo,hi]]of Object.entries(rules)){if(!Number.isFinite(v[k])||v[k]<lo||v[k]>hi)fail('운영 설정의 입력 범위를 확인해 주세요.');}
         if(v.closeHour<=v.openHour||v.duration>(v.closeHour-v.openHour)*60)fail('예약 가능 시간과 세션 길이를 확인해 주세요.');if(v.reminder1<=v.reminder2)fail('첫 리마인드는 두 번째 리마인드보다 앞서야 합니다.');
         s.settings={...s.settings,...v};for(const owner of s.clients){const ap=active(owner);if(ap){s.sms.filter(m=>m.apptId===ap.id&&m.status==='scheduled'&&m.kind.startsWith('리마인드')).forEach(m=>m.status='cancelled');ap.version++;planReminders(s,owner,ap);}}
@@ -231,10 +364,11 @@ const Model = (() => {
 
 </script>
 <script>
-const STORAGE_KEY='stride.coaching.demo.v3';
+const STORAGE_KEY='stride.coaching.demo.v4';
+try{['stride.coaching.demo.v3','stride.coaching.demo.v3.backup'].forEach(k=>localStorage.removeItem(k));}catch{}
 let storageOK=true, recovered=false;
 let state=(()=>{try{const raw=localStorage.getItem(STORAGE_KEY);if(raw){const s=JSON.parse(raw);if(s.schema===3&&Array.isArray(s.clients)&&Array.isArray(s.sms)&&s.settings&&Array.isArray(s.audit)&&Array.isArray(s.faq))return Model.reconcile(s);recovered=true;}}catch{storageOK=false;}return Model.seed();})();
-const ui={role:'coach',page:'dashboard',client:state.clients[0].id,detail:'overview',inbox:'pending',smsFilter:'all',activity:'sms',search:'',selectedDay:null,slot:null,bookingClient:null,showAllTasks:false,replyDrafts:{},briefDrafts:{},questionDrafts:{},reportTimers:new Map()};
+const ui={role:PAGE_ROLE,page:PAGE_ROLE==='coach'?'dashboard':'home',client:state.clients[0].id,detail:'overview',inbox:'pending',smsFilter:'all',activity:'sms',search:'',selectedDay:null,slot:null,bookingClient:null,showAllTasks:false,replyDrafts:{},briefDrafts:{},questionDrafts:{},reportTimers:new Map()};
 const h=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $=id=>document.getElementById(id);
 const ico=name=>'<svg class="icon" aria-hidden="true"><use href="#i-'+name+'"/></svg>';
@@ -258,13 +392,13 @@ let toastTimer;
 function toast(message,error=false){$('toast').textContent=message;$('toast').className='toast show'+(error?' error':'');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').classList.remove('show'),error?4500:2800);}
 function actor(){return ui.role==='client'?{role:'client',cid:ui.client}:{role:'coach'};}
 function act(action,message='',options={}){try{state=Model.apply(state,action,options.actor||actor());persist();if(options.render!==false)render();scheduleReports();if(message)toast(message);return true;}catch(error){toast(error.message,true);return false;}}
-function stage(c){const a=Model.active(c),last=Model.latest(c);if(last?.status==='completed')return'코칭 완료';if(a?.attendance==='noshow')return'후속 일정 조율';if(c.report?.status==='approved')return'코칭 준비 완료';if(c.report?.status==='review')return'브리프 검토';if(c.diagnosisAt)return'리포트 준비';if(c.dispatchedAt)return'검사 진행';if(c.paid)return'검사 발송 대기';if(c.survey.submittedAt)return'결제 확인 대기';if(a)return'사전 설문';return'예약 전';}
+function stage(c){const a=Model.active(c),last=Model.latest(c);if(last?.status==='completed')return'④ 코칭 완료';if(a?.attendance==='noshow')return'④ 노쇼 · 후속 조율';if(!a)return'① 예약 대기';if(!c.survey.submittedAt&&!c.paid)return'② 설문·결제 대기';if(!c.survey.submittedAt)return'② 설문 대기';if(!c.paid)return'② 결제 확인';if(!c.dispatchedAt)return'③ 검사 발송';if(!c.diagnosisAt)return'③ 검사 응답 대기';if(c.report?.status!=='approved')return'③ 브리프 준비';return'④ 세션 대기';}
 function progress(c){const a=Model.active(c),last=Model.latest(c);return[{label:'예약',done:!!a||last?.status==='completed'},{label:'설문',done:!!c.survey.submittedAt},{label:'결제',done:c.paid},{label:'검사 발송',done:!!c.dispatchedAt},{label:'검사 완료',done:!!c.diagnosisAt},{label:'브리프',done:c.report?.status==='approved'},{label:'세션',done:last?.status==='completed'}];}
 function journey(c){const items=progress(c),current=items.findIndex(i=>!i.done);return'<div class="journey-strip" style="grid-template-columns:repeat(7,minmax(0,1fr))" aria-label="코칭 진행 상태">'+items.map((item,i)=>'<div class="journey-step '+(item.done?'done':i===current?'current':'')+'"><div class="bar" aria-hidden="true"></div><span>'+h(item.label)+(item.done?'<span class="visually-hidden"> 완료</span>':i===current?'<span class="visually-hidden"> 다음 단계</span>':'')+'</span></div>').join('')+'</div>';}
 function navGo(page,detail){ui.page=page;if(detail)ui.detail=detail;ui.search='';render();window.scrollTo({top:0,behavior:'auto'});}
 function viewClient(id){ui.client=id;ui.page='detail';ui.detail='overview';ui.role='coach';render();window.scrollTo({top:0});}
-function customerView(id=ui.client){ui.client=id;ui.role='client';ui.page='home';closeModal();render();window.scrollTo({top:0});}
-function render(){
+function customerView(id=ui.client){if(PAGE_ROLE==='coach'){persist();window.open(new URL('client.html',location.href).href.split('#')[0]+'#customer='+encodeURIComponent(id),'_blank');return;}ui.client=id;ui.role='client';ui.page='home';closeModal();render();window.scrollTo({top:0});}
+function render(){if(ui.role!==PAGE_ROLE){ui.role=PAGE_ROLE;ui.page=PAGE_ROLE==='coach'?'dashboard':'home';}
   if(!clientById(ui.client))ui.client=state.clients[0].id;
   document.querySelectorAll('[data-role]').forEach(b=>{const on=b.dataset.role===ui.role;b.classList.toggle('active',on);b.setAttribute('aria-pressed',String(on));});
   $('demo-client').innerHTML=state.clients.map(c=>'<option value="'+h(c.id)+'" '+(c.id===ui.client?'selected':'')+'>'+h(c.name)+'</option>').join('');
@@ -299,14 +433,9 @@ function appointmentCard(c,coach=false){const a=Model.active(c),last=Model.lates
     (coach?'<div class="actions" style="margin-top:14px">'+(a.attendance!=='present'?(state.now>=a.start?button('참석 확인','attendance',{cid:c.id,value:'present'},'small soft','check'):disabledButton('참석 확인','세션 시작 후 기록할 수 있습니다.')):'')+(a.attendance==='unknown'&&state.now>=a.start+state.settings.noShowMin*Model.MIN?button('노쇼 확정','attendance',{cid:c.id,value:'noshow'},'small danger'):'')+(a.attendance==='present'?(state.now>=a.start+a.duration*Model.MIN?button('세션 완료','complete',{cid:c.id},'primary small','check'):disabledButton('세션 완료','예정 종료 시점 이후 완료 처리할 수 있습니다.')):'')+'</div>':
     '<div style="margin-top:13px">'+(a.attendance==='noshow'?note('후속 일정은 문의를 통해 코치와 상의해 주세요.','amber'):state.now>=a.start-15*Model.MIN&&state.now<=a.start+a.duration*Model.MIN&&!a.joinSignal?button('Meet 입장 시연','join',{cid:c.id},'primary block','arrow'):a.joinSignal?note('입장 의사가 전달되었습니다. 실제 회의 접속은 이루어지지 않습니다.'):note('세션 시작 15분 전부터 입장 의사를 전할 수 있습니다.'))+'</div>');
 }
-function coachDetail(){const c=selectedClient(),a=Model.active(c);const tabs=[['overview','진행 관리'],['survey','설문 응답'],['brief','리포트·브리프'],['questions','문의'],['history','이력']];return'<div class="page-heading"><div class="detail-heading"><span class="avatar">'+h(c.name[0])+'</span><div><div class="eyebrow">CLIENT JOURNEY</div><h1>'+h(c.name)+'님의 코칭</h1><p>'+h(c.topic)+' · '+h(c.phone)+'</p></div></div><div class="heading-actions">'+button('고객 화면','customer-view',{cid:c.id},'primary','users')+button('전용 링크','client-link',{cid:c.id},'','copy')+'</div></div>'+journey(c)+'<div class="tabs">'+tabs.map(([key,label])=>'<button type="button" data-action="detail-tab" data-tab="'+key+'" class="'+(ui.detail===key?'active':'')+'">'+label+(key==='questions'?'<span class="count">'+c.messages.filter(m=>m.status==='pending').length+'</span>':'')+'</button>').join('')+'</div>'+
+function coachDetail(){const c=selectedClient(),a=Model.active(c);const tabs=[['overview','진행 관리'],['survey','설문 응답'],['brief','리포트·브리프'],['questions','문의'],['history','이력']];return'<div class="page-heading"><div class="detail-heading"><span class="avatar">'+h(c.name[0])+'</span><div><div class="eyebrow">CLIENT JOURNEY</div><h1>'+h(c.name)+'님의 코칭</h1><p>'+h(c.topic)+' · '+h(c.phone)+'</p></div></div><div class="heading-actions">'+button('고객 화면','customer-view',{cid:c.id},'primary','users')+button('전용 링크','client-link',{cid:c.id},'','copy')+'</div></div>'+coachJourney(c)+'<div class="tabs">'+tabs.map(([key,label])=>'<button type="button" data-action="detail-tab" data-tab="'+key+'" class="'+(ui.detail===key?'active':'')+'">'+label+(key==='questions'?'<span class="count">'+c.messages.filter(m=>m.status==='pending').length+'</span>':'')+'</button>').join('')+'</div>'+
     (ui.detail==='survey'?card('사전 설문 응답',surveyRead(c),badge(c.survey.submittedAt?'제출 완료':'미제출',c.survey.submittedAt?'':'gray')):ui.detail==='brief'?card('진단 리포트와 코칭 브리프',reportPanel(c),badge('내부 검토','outline')):ui.detail==='questions'?card('고객 문의',c.messages.length?c.messages.slice().reverse().map(m=>questionCard(c,m,true)).join(''):empty('아직 문의가 없습니다.')):ui.detail==='history'?card('고객 처리 이력',timeline(c.id,100)):
-    '<div class="details-grid"><div class="stack">'+card('진행 단계 관리',manualPanel(c))+
-    ((a?.diagnosisAlert&&!c.diagnosisAt&&!a.diagnosisDecision)?card('진단 미완료 · 코치 확인 필요',note('진단이 끝나지 않은 상태로 세션이 임박했습니다. 일정은 자동으로 변경되지 않습니다.','amber')+'<div class="actions" style="margin-top:15px">'+button('예약대로 진행','diagnosis-decision',{cid:c.id,decision:'keep'},'small primary')+button('일정 변경 조율','diagnosis-decision',{cid:c.id,decision:'change'},'small')+'</div>',badge('판단 필요','amber')):'')+
-    (a?.noShowCandidate&&!a.noShowResolved?card('노쇼 의심 · 참석을 확인해 주세요',note('설정된 확인 시점이 지났습니다. 실제 참석 여부를 확인한 코치가 최종 결정합니다.','amber')+'<div class="actions" style="margin-top:15px">'+button('참석 확인','attendance',{cid:c.id,value:'present'},'primary small')+button('노쇼 확정·재안내','attendance',{cid:c.id,value:'noshow'},'danger small')+'</div>'):'')+
-    card('사전 설문과 진단 결과','<div class="check-row"><span>사전 설문</span>'+badge(c.survey.submittedAt?'제출 완료':'작성 대기',c.survey.submittedAt?'':'gray')+'</div><div class="check-row"><span>버크만 검사</span>'+badge(c.diagnosisAt?'고객 완료 알림':c.dispatchedAt?'검사 진행':'발송 전',c.diagnosisAt?'':'gray')+'</div><div class="actions" style="margin-top:15px">'+button('설문 응답 보기','detail-tab',{tab:'survey'},'small')+button('리포트·브리프','detail-tab',{tab:'brief'},'small soft','arrow')+'</div>')+
-    '</div><div class="stack">'+card('코칭 일정',appointmentCard(c,true))+
-    card('최근 처리 이력',timeline(c.id,5))+
+    '<div class="details-grid"><div class="stack">'+card('코칭 여정',coachPhaseList(c),badge('고객 페이지와 같은 4단계','outline'))+'</div><div class="stack">'+card('최근 처리 이력',timeline(c.id,5))+
     card('문자 수신 연락처','<div class="contact-pill">'+ico('send')+h(c.phone)+'</div><p class="subtle">발송 시연 기록에만 사용합니다.</p>'+button('연락처 수정','contact',{cid:c.id},'small'))+'</div></div>');}
 function manualPanel(c){const last=Model.latest(c);return[
   ['크몽 첫 문의 응답',c.firstReply,'크몽에서 코치가 직접 응대합니다. 뮤즈 병행 검토는 외부 보조 절차입니다.',button('응답 완료 기록','first-done',{cid:c.id},'small')],
@@ -315,7 +444,9 @@ function manualPanel(c){const last=Model.latest(c);return[
   ['버크만 직접 발송',!!c.dispatchedAt,'외부에서 발송한 뒤 완료를 기록하면 진단 유의사항 문자가 생성됩니다.',c.paid?button('발송 완료 기록','dispatch',{cid:c.id},'small primary'):disabledButton('결제 확인 후 발송','결제를 먼저 확인해 주세요.')],
   ['크몽 후기 답변',c.reviewDone,'코칭 완료 후 크몽에서 직접 답변합니다. 뮤즈 검토도 외부에서 진행합니다.',last?.status==='completed'?button('후기 답변 완료 기록','review-done',{cid:c.id},'small'):disabledButton('세션 완료 후 기록','세션 완료 후 기록할 수 있습니다.')]
 ].map(([label,done,desc,action])=>'<div style="padding:14px 0;border-bottom:1px solid #edf1e6"><div class="row"><strong style="font-size:12px">'+label+'</strong>'+badge(done?'완료':'대기',done?'':'gray')+'</div><p class="subtle" style="margin:6px 0 11px">'+desc+'</p>'+(done?'':action)+'</div>').join('');}
-function surveyRead(c){if(!c.survey.submittedAt)return empty('아직 제출된 사전 설문이 없습니다.','임시 저장한 답변은 고객만 확인할 수 있습니다.');const a=c.survey.answers;return'<div class="meta" style="margin-bottom:17px">최근 제출 · '+h(fullTime(c.survey.submittedAt))+'</div>'+[['현재 고민','concern'],['코칭 목표','goal'],['기대하는 변화','expectation'],['이전 코칭 경험','experience'],['미리 전할 이야기','note']].map(([label,key])=>'<div style="margin-bottom:18px"><div class="field-label">'+label+'</div><div class="text-content">'+h(a[key]||'입력 없음')+'</div></div>').join('');}
+function surveyRead(c){if(!c.survey.submittedAt)return empty('아직 제출된 사전 설문이 없습니다.','임시 저장한 답변은 고객만 확인할 수 있습니다.');const a=c.survey.answers||{};const row=(label,val)=>'<div style="margin-bottom:18px"><div class="field-label">'+h(label)+'</div><div class="text-content">'+h(val||'입력 없음')+'</div></div>';
+  const legacy=!SURVEY_Q.some(q=>a[q.key])&&SURVEY_LEGACY.some(([,k])=>a[k]);
+  return'<div class="meta" style="margin-bottom:17px">최근 제출 · '+h(fullTime(c.survey.submittedAt))+'</div>'+(legacy?SURVEY_LEGACY.map(([l,k])=>row(l,a[k])).join(''):SURVEY_Q.map(q=>row(q.label.replace(/\s*\(복수.*$/,''),q.type==='checkbox'?surveyTopics(a):a[q.key])).join(''));}
 function reportPanel(c){const r=c.report;let body=note('파일 내용은 읽거나 전송하지 않습니다. 사전 설문을 바탕으로 시연용 브리프를 구성합니다. 실제 버크만 결과 해석이 아닙니다.');if(!c.diagnosisAt)return body+empty('고객의 검사 완료 알림을 기다리고 있어요.','완료 알림 후 코치가 리포트를 등록할 수 있습니다.');
   body+='<div class="actions" style="margin:17px 0">'+button(r?'리포트 다시 선택':'리포트 등록','report-upload',{cid:c.id},'primary small','box')+button('샘플 리포트로 시연','sample-report',{cid:c.id},'small')+'</div>';
   if(!r)return body;
@@ -343,55 +474,216 @@ function timeline(cid=null,limit=30){const list=state.audit.filter(l=>!cid||l.ci
 function smsStatus(m){return badge({scheduled:'발송 예정',sent:'발송 시연 완료',failed:'실패 시연',cancelled:'종료·취소'}[m.status],m.status==='failed'?'amber':m.status==='cancelled'?'gray':'');}
 function smsItem(m,customer=false){return'<article class="sms-item"><div class="row"><strong style="font-size:12px">'+h(m.kind)+'</strong>'+(customer?badge('수신 시연'):smsStatus(m))+'</div><p>'+h(m.body)+'</p><div class="meta">'+(!customer?h(clientById(m.cid)?.name)+' · '+h(m.recipient)+'<br>':'')+(m.status==='sent'?'발송 시연 · ':'예정 시점 · ')+h(fullTime(m.deliveredAt||m.scheduledAt))+'</div>'+(!customer&&m.status==='failed'?'<div style="margin-top:12px">'+button('문자 재시도','sms-retry',{id:m.id},'small soft')+'</div>':'')+(!customer&&m.status==='scheduled'?'<div style="margin-top:12px">'+button('지금 발송 시연','sms-send',{id:m.id},'small')+'</div>':'')+'</article>';}
 function coachActivity(){const filtered=state.sms.filter(m=>ui.smsFilter==='all'||m.status===ui.smsFilter).sort((a,b)=>b.scheduledAt-a.scheduledAt);return heading('A LITTLE LESS BUSY','문자와 처리 이력','언제 어떤 안내가 준비되었는지 한눈에 확인하세요.')+'<div class="tabs">'+[['sms','문자 시연 기록'],['audit','전체 처리 이력']].map(([key,label])=>'<button data-action="activity-tab" data-tab="'+key+'" class="'+(ui.activity===key?'active':'')+'">'+label+'</button>').join('')+'</div>'+(ui.activity==='audit'?card('업무 처리 타임라인',timeline(null,150)):card('문자 발송 시뮬레이션','<div class="actions" style="margin-bottom:18px">'+[['all','전체'],['scheduled','예정'],['sent','완료'],['failed','실패'],['cancelled','종료']].map(([key,label])=>button(label,'sms-filter',{filter:key},'small '+(ui.smsFilter===key?'soft':'quiet'))).join('')+'</div>'+note('실제 문자는 전송하지 않습니다. 예정 시점에 시연 시간을 이동하거나 ‘지금 발송 시연’을 눌러 확인할 수 있습니다.')+'<div class="sms-list" style="margin-top:17px">'+(filtered.length?filtered.slice(0,80).map(m=>smsItem(m)).join(''):empty('해당 문자 기록이 없습니다.'))+'</div>'));}
-function coachSettings(){const s=state.settings;const rows=[['세션 길이 · 분','duration',20,180,1],['세션 사이 여유 · 분','buffer',0,120,1],['고객 예약·변경 마감 · 시간 전','leadHours',0,72,.5],['진단 미완료 확인 · 시간 전','diagnosisHours',1,168,1],['첫 리마인드 · 시간 전','reminder1',1,168,1],['두 번째 리마인드 · 시간 전','reminder2',.25,48,.25],['노쇼 확인 · 시작 후 분','noShowMin',1,120,1],['예약 가능 시작 · 시','openHour',0,22,1],['예약 가능 종료 · 시','closeHour',1,24,1]];
+function coachSettings(){const s=state.settings;const rows=[['세션 길이 · 분','duration',20,180,1],['세션 사이 여유 · 분','buffer',0,120,1],['최소 예약 간격 · 오늘부터 일 후','bookLeadDays',0,14,1],['고객 변경·취소 마감 · 시간 전','leadHours',0,72,.5],['사전 설문 마감 · 세션 시간 전','surveyHours',1,336,1],['버크만 검사 마감 · 세션 시간 전','diagnosisHours',1,168,1],['첫 리마인드 · 시간 전','reminder1',1,168,1],['두 번째 리마인드 · 시간 전','reminder2',.25,48,.25],['노쇼 확인 · 시작 후 분','noShowMin',1,120,1],['예약 가능 시작 · 시','openHour',0,22,1],['예약 가능 종료 · 시','closeHour',1,24,1]];
   return heading('SET YOUR OWN RHYTHM','나의 운영 기준','모든 값은 시연용 기본값입니다. 코칭 방식에 맞게 조정해 보세요.')+'<div class="settings-grid">'+card('예약과 알림 기준','<form data-form="settings"><div class="form-grid">'+rows.map(([label,key,min,max,step])=>field(label,key,s[key],{type:'number',min,max,step,required:true})).join('')+'</div><label class="check-label"><input type="checkbox" name="failNextSms" '+(s.failNextSms?'checked':'')+'>다음 문자 한 건을 실패로 시연</label><button class="btn primary" type="submit">'+ico('check')+'설정 저장</button></form>','','평일 기준, 점심시간 12~13시 제외, 30분 단위 선택, 30일 이내 예약을 제공합니다. 세션 길이·여유 시간 변경은 이후 예약에 적용됩니다.')+
     '<div class="stack">'+card('이 시연의 연결 범위',note('한 HTML 안의 두 화면이 같은 데이터를 사용합니다. 다른 기기·브라우저와 동기화하거나 실제 고객을 인증하지 않습니다.')+'<ul class="requirements"><li>문자: 발송 예정·성공·실패를 로컬로 시연</li><li>Meet: 시연용 접속 정보 생성</li><li>리포트: 파일 정보만 기록, 내용 전송 없음</li><li>AI: 정해진 규칙과 시연용 문구 사용</li><li>크몽·뮤즈·버크만: 외부 수동 업무로 기록</li></ul>')+
     card('처음부터 다시 체험하기','<div class="danger-zone"><strong>시연 데이터 초기화</strong><p>추가한 고객·예약·설문·문의를 기본 예시로 되돌립니다. 먼저 현재 상태를 백업하거나, 초기화 창에서 복구할 수 있어요.</p><div class="actions">'+button('현재 상태 백업','backup',{},'small')+button('초기화','reset-dialog',{},'small danger')+'</div></div>')+'</div></div>';
 }
-function clientShell(){const c=selectedClient();const pages=[['home','나의 여정'],['booking','예약·일정'],['survey','설문·진단'],['questions','문의'],['messages','문자함']];let body;
+/* ===== 고객 페이지 v2 — 여정 한 줄 + 대화 통합 ===== */
+const CLIENT_PAGES=[['home','나의 여정'],['chat','대화']];
+const CLIENT_PAGE_MAP={booking:'home',survey:'home',questions:'chat',messages:'chat'};
+function clientPage(){return CLIENT_PAGE_MAP[ui.page]||(ui.page==='chat'?'chat':'home');}
+function clientUnread(c){return c.messages.filter(m=>m.status==='pending').length;}
+function clientShell(){const c=selectedClient();const page=clientPage();let body;
   if(!c.linkIssued)body=card('고객 페이지 준비 중',empty('코치가 전용 페이지를 준비하고 있어요.','코치 화면에서 고객 전용 링크를 먼저 생성해 주세요.'));
-  else if(ui.page==='booking')body=clientBooking(c);else if(ui.page==='survey')body=clientSurvey(c);else if(ui.page==='questions')body=clientQuestions(c);else if(ui.page==='messages')body=clientMessages(c);else body=clientHome(c);
-  return'<div class="client-shell"><header class="client-header">'+brand()+'<div class="client-welcome">나를 알아가는 시간<strong>'+h(c.name)+'님의 코칭 스튜디오</strong></div></header><nav class="client-nav" aria-label="고객 메뉴">'+pages.map(([page,label])=>'<button data-action="nav" data-page="'+page+'" class="'+(ui.page===page?'active':'')+'" '+(ui.page===page?'aria-current="page"':'')+'>'+label+'</button>').join('')+'</nav><main id="main" tabindex="-1">'+body+footer()+'</main></div>';
+  else body=page==='chat'?clientChat(c):clientHome(c);
+  const pending=c.linkIssued?clientUnread(c):0;
+  return'<div class="client-shell cv2"><header class="client-header">'+brand()+'<div class="client-welcome">나를 알아가는 시간<strong>'+h(c.name)+'님의 코칭 스튜디오</strong></div></header><nav class="client-nav" aria-label="고객 메뉴">'+CLIENT_PAGES.map(([p,label])=>'<button data-action="nav" data-page="'+p+'" class="'+(page===p?'active':'')+'" '+(page===p?'aria-current="page"':'')+'>'+label+(p==='chat'&&pending?'<span class="nav-count" aria-label="확인 중인 문의 '+pending+'건">'+pending+'</span>':'')+'</button>').join('')+'</nav><main id="main" tabindex="-1">'+body+footer()+'</main></div>';
 }
-function nextStep(c){const a=Model.active(c),last=Model.latest(c);if(last?.status==='completed')return['YOUR NEXT CHAPTER','함께 만든 변화를 이어가요.','오늘 코칭에서 정한 작은 실천을 일상에서 이어가 보세요. 추가로 나누고 싶은 이야기는 문의에 남길 수 있어요.',button('코치에게 이야기 남기기','nav',{page:'questions'},'primary','send')];
-  if(a?.attendance==='noshow')return['LET’S RECONNECT','다음 만남을 코치와 상의해요.','예약한 세션에서 만나 뵙지 못했어요. 후속 일정은 문의를 통해 코치와 편하게 상의해 주세요.',button('후속 일정 문의','nav',{page:'questions'},'primary','send')];
-  if(a?.rescheduleRequested)return['FINDING A NEW TIME','새로운 만남의 시간을 조율해요.','변경 요청을 코치가 확인하고 있습니다. 새 일정이 확정되기 전까지 기존 예약은 유지됩니다.',button('일정 확인하기','nav',{page:'booking'},'primary','calendar')];
-  if(!a)return['STEP 01 · BOOK YOUR TIME','나를 위한 시간을 골라주세요.','가능한 시간 중 편안하게 이야기 나눌 수 있는 일정을 선택해 주세요.',button('코칭 일정 예약하기','booking',{cid:c.id},'primary','calendar')];
-  if(!c.survey.submittedAt)return['STEP 02 · BEFORE WE MEET','첫 코칭을 함께 준비해요.','현재 고민과 바라는 변화를 사전 설문에 남겨주세요. 코치가 미리 살펴보고 만남을 준비합니다.',button('사전 설문 작성하기','nav',{page:'survey'},'primary','arrow')];
-  if(!c.paid)return['STEP 03 · PAYMENT CHECK','코치가 결제를 확인하고 있어요.','결제는 크몽에서 진행합니다. 확인 후 버크만 검사와 다음 단계를 안내해 드릴게요.',button('궁금한 점 문의하기','nav',{page:'questions'},'','send')];
-  if(!c.dispatchedAt)return['STEP 04 · A LITTLE PATIENCE','검사 안내를 준비하고 있어요.','코치가 버크만 검사 안내를 발송하면 문자와 이 페이지에서 다음 행동을 확인할 수 있어요.',button('문자함 확인','nav',{page:'messages'},'','send')];
-  if(!c.diagnosisAt)return['STEP 05 · GET TO KNOW YOURSELF','검사를 마치면 알려주세요.','별도로 받은 버크만 검사 안내에 따라 응답해 주세요. 사전 설문 제출과 검사 완료 알림은 서로 다른 단계입니다.',button('진단 안내 확인하기','nav',{page:'survey'},'primary','arrow')];
-  if(c.report?.status!=='approved')return['STEP 06 · GETTING READY','코치가 다음 대화를 준비해요.','검사 완료 알림이 전달되었습니다. 코치가 결과를 확인하고 코칭을 준비하고 있어요.',button('예약 일정 확인','nav',{page:'booking'},'','calendar')];
-  return['STEP 07 · YOUR COACHING','이제, 함께 이야기 나눌 시간.','예약한 시간에 조용하고 편안한 공간에서 만나 뵐게요. 미리 떠오른 질문은 언제든 남겨주세요.',button('세션 안내 확인','nav',{page:'booking'},'primary','arrow')];
-}
-function clientHome(c){const next=nextStep(c),items=progress(c),done=items.filter(i=>i.done).length;const messages=c.messages.filter(m=>m.status==='pending').length;return'<div class="customer-hero"><div class="eyebrow">A SMALL STEP, A MEANINGFUL CHANGE</div><h1>'+h(c.name)+'님,<br>다음 걸음을 함께 찾아요.</h1><p>서두르지 않아도 괜찮아요. 지금의 나부터 차근차근.</p><div class="hero-art" aria-hidden="true"></div></div><div class="client-grid"><div class="stack">'+
-  card('나의 코칭 여정',journey(c)+'<div class="next-step"><div class="eyebrow">'+next[0]+'</div><h3>'+next[1]+'</h3><p>'+next[2]+'</p>'+next[3]+'</div>',badge(stage(c)))+
-  (c.report?.status==='approved'&&c.report.shared?card('코치가 공유한 코칭 브리프','<div class="text-content">'+h(c.report.brief)+'</div>',badge('코치 확정')):'')+
-  '</div><div class="stack">'+card('다음 코칭',appointmentCard(c))+
-  card('준비 상황',items.slice(1,6).map(i=>'<div class="check-row '+(i.done?'ok':'')+'"><span class="label">'+ico(i.done?'check':'clock')+h(i.label)+'</span><span class="meta">'+(i.done?'완료':'대기')+'</span></div>').join('')+'<div class="progress-small" aria-label="'+done+'개 단계 완료"><i style="width:'+(done/items.length*100)+'%"></i></div>')+
-  card('궁금한 점이 있나요?','<p class="subtle">작은 질문도 편하게 남겨주세요.'+(messages?'<br>현재 '+messages+'건의 문의를 코치가 확인하고 있어요.':'')+'</p>'+button('문의 남기기','nav',{page:'questions'},'small soft','send'))+'</div></div>';}
-function clientBooking(c){const a=Model.active(c);return heading('A TIME JUST FOR YOU','나를 위한 코칭 시간','일정을 확인하고 편안하게 만날 준비를 해주세요.')+'<div class="client-grid">'+card('예약 정보',appointmentCard(c))+
-  card('예약 전 확인해 주세요','<div class="workflow-map"><div class="workflow-item"><span class="step-number">1</span><div><strong>조용한 공간에서 온라인으로</strong><p>예약한 시간에 충분히 이야기 나눌 수 있도록 준비해 주세요.</p></div></div><div class="workflow-item"><span class="step-number">2</span><div><strong>일정 변경은 미리 알려주세요</strong><p>시연 기준 시작 '+state.settings.leadHours+'시간 전까지 직접 변경·취소할 수 있습니다. 이후에는 코치에게 요청해 주세요.</p></div></div><div class="workflow-item"><span class="step-number">3</span><div><strong>크몽 결제·환불은 코치가 확인해요</strong><p>이 페이지에서 결제나 환불이 실행되지는 않습니다.</p></div></div></div>',badge('안내','outline'))+'</div>'+(a?'<div style="margin-top:20px">'+note('Meet 정보는 시연용입니다. 실제 Google 회의를 생성하거나 열지 않습니다.')+'</div>':'');}
-function clientSurvey(c){const d=c.survey.draft||{},status=c.survey.submittedAt?'제출 완료 · 수정 가능':'작성 중';return heading('BEFORE WE MEET','나를 이해하는 첫 질문','사전 설문과 버크만 검사는 각각 진행해 주세요.')+'<div class="client-grid"><div class="stack">'+
-  card('사전 설문','<form data-form="survey" data-cid="'+c.id+'">'+field('지금 가장 나누고 싶은 고민은 무엇인가요?','concern',d.concern,{area:true,required:true,placeholder:'요즘 마음에 남는 고민을 편하게 적어주세요.'})+field('이번 코칭에서 얻고 싶은 것은 무엇인가요?','goal',d.goal,{area:true,required:true})+field('어떤 변화가 생기면 도움이 되었다고 느낄까요?','expectation',d.expectation,{area:true,required:true})+'<label class="field"><span class="field-label">이전 코칭 경험</span><select name="experience">'+['처음이에요','이전에 받아봤어요','답변하지 않을게요'].map(v=>'<option '+(d.experience===v?'selected':'')+'>'+v+'</option>').join('')+'</select></label>'+field('코치에게 미리 전하고 싶은 이야기','note',d.note,{area:true,rows:3})+'<div class="row"><span class="auto-save" id="survey-save-label">입력 중인 내용은 이 브라우저에 임시 저장됩니다.</span></div><div class="actions" style="margin-top:15px">'+button('임시 저장','survey-save',{cid:c.id})+'<button type="submit" class="btn primary">'+ico('check')+(c.survey.submittedAt?'수정한 설문 제출':'설문 제출')+'</button></div></form>',badge(status,c.survey.submittedAt?'':'gray'),'시연용 사전 설문입니다. 버크만 검사 문항을 재현하지 않습니다. 임시 저장한 수정 내용은 재제출 전까지 코치에게 공개되지 않습니다.')+
-  '</div><div class="stack">'+card('버크만 검사 안내',!c.dispatchedAt?empty('검사 안내를 기다리고 있어요.','결제를 확인한 코치가 별도로 검사 안내를 보내드립니다.'):c.diagnosisAt?'<div class="soft-panel"><strong>'+ico('check')+' 검사 완료 알림을 보냈어요.</strong><p>'+h(fullTime(c.diagnosisAt))+'<br>코치가 실제 결과를 확인하고 다음 코칭을 준비합니다.</p></div>':'<div class="soft-panel"><div class="eyebrow">GET TO KNOW YOURSELF</div><strong>나의 평소 모습에 맞게 답해 주세요.</strong><p>별도로 받은 검사 안내를 따라 조용한 환경에서 응답해 주세요. 검사를 마친 뒤 아래 버튼으로 코치에게 알려주세요.</p><div style="margin-top:16px">'+button('검사를 마쳤어요','diagnosis-done',{cid:c.id},'primary small','check')+'</div></div>',badge(c.diagnosisAt?'고객 완료 알림':c.dispatchedAt?'발송 완료':'발송 전',c.dispatchedAt?'':'gray'))+
-  card('진행 상황','<div class="check-row"><span>크몽 결제</span>'+badge(c.paid?'코치 확인 완료':'확인 대기',c.paid?'':'gray')+'</div><div class="check-row"><span>검사 안내 발송</span>'+badge(c.dispatchedAt?'발송 완료':'발송 대기',c.dispatchedAt?'':'gray')+'</div><div class="check-row"><span>검사 완료 알림</span>'+badge(c.diagnosisAt?'전달 완료':'알림 전',c.diagnosisAt?'':'gray')+'</div>')+'</div></div>';}
-function clientQuestions(c){return heading('ASK WHAT MATTERS TO YOU','궁금한 이야기를 남겨주세요.','확인된 안내는 바로, 판단이 필요한 내용은 코치가 확인하고 답변드려요.')+'<div class="client-grid"><div class="stack">'+
-  card('새 문의','<form data-form="question" data-cid="'+c.id+'">'+field('코치에게 궁금한 점','question',ui.questionDrafts[c.id]||'',{area:true,rows:4,required:true,max:2000,placeholder:'코칭 준비나 진행에 대해 궁금한 내용을 적어주세요.'})+'<div class="actions" style="margin-bottom:13px">'+button('준비물 질문','question-example',{text:'코칭 전에 준비물은 무엇인가요?'},'small quiet')+button('새로운 고민','question-example',{text:'코칭에서 제 진로 고민을 함께 정리할 수 있을까요?'},'small quiet')+button('가격·환불 질문','question-example',{text:'코칭 비용과 환불 기준이 궁금해요.'},'small quiet')+'</div><button class="btn primary" type="submit">'+ico('send')+'문의 남기기</button></form>')+
-  card('나의 문의 내역',c.messages.length?c.messages.slice().reverse().map(m=>questionCard(c,m)).join(''):empty('첫 질문을 남겨주세요.','이 고객의 문의와 답변만 표시됩니다.'))+
-  '</div><div class="stack">'+card('자주 묻는 질문',state.faq.filter(f=>f.active).map(f=>'<details class="faq-item"><summary style="font-size:12px;color:#6a8653;cursor:pointer">'+h(f.question)+'</summary><p style="margin-top:12px">'+h(f.answer)+'</p></details>').join(''))+'</div></div>';}
-function clientMessages(c){const list=state.sms.filter(m=>m.cid===c.id&&m.status==='sent').sort((a,b)=>b.deliveredAt-a.deliveredAt);return heading('A SMALL NOTE FOR YOUR JOURNEY','도착한 문자 안내','실제 휴대폰으로 전송하지 않는 문자 수신 시연입니다.')+'<div class="sms-layout">'+card('받은 문자',list.length?'<div class="sms-list">'+list.map(m=>smsItem(m,true)).join('')+'</div>':empty('아직 도착한 문자가 없어요.','예약 확정·검사 발송·리마인드 안내가 이곳에 표시됩니다.'))+'<div class="phone"><div class="phone-title">코칭 스튜디오 · 문자 수신 시연</div><div class="sms-bubble">'+h(list[0]?.body||'고객에게 전달되는 최신 안내를 이곳에서 확인할 수 있습니다.')+'</div><div class="bubble-meta">'+h(c.phone)+' · 실제 전송 없음</div></div></div>';}
+
+/* 단계 상태 — 고객에게 보이는 4단계 */
+function phaseState(c){const a=Model.active(c),last=Model.latest(c);const completed=last?.status==='completed';
+  const booked=!!a||completed;
+  const prepDone=!!c.survey.submittedAt&&c.paid;
+  const testDone=!!c.dispatchedAt&&!!c.diagnosisAt&&c.report?.status==='approved';
+  const phases=[{key:'book',label:'예약',done:booked},{key:'prep',label:'준비',done:completed||prepDone},{key:'test',label:'버크만 검사',done:completed||(prepDone&&testDone)},{key:'session',label:'코칭 세션',done:completed}];
+  let cur=phases.findIndex(p=>!p.done);
+  if(cur>0&&cur<3&&a&&state.now>=a.start-15*Model.MIN)cur=3; /* 앞 단계가 덜 끝나도 세션 시간이 되면 세션 단계로 */
+  return{phases,cur,a,last,completed};}
+
+/* 지금 누구 차례인지 */
+function turnOf(c){const{a,completed}=phaseState(c);
+  if(completed)return{who:'me',text:'코칭에서 정한 작은 실천을 이어가 보세요.'};
+  if(a?.attendance==='noshow')return{who:'me',text:'후속 일정을 대화에서 코치와 상의해 주세요.'};
+  if(a?.rescheduleRequested)return{who:'coach',text:'코치가 일정 변경 요청을 확인하고 있어요.'};
+  if(!a)return{who:'me',text:'먼저 코칭 세션 날짜를 정해 주세요.'};
+  if(state.now>=a.start-15*Model.MIN)return{who:'me',text:'곧 세션이 시작돼요. 입장 준비를 해 주세요.'};
+  if(!c.survey.submittedAt)return{who:'me',text:'사전 설문을 작성해 주세요.'};
+  if(!c.paid)return{who:'coach',text:'코치가 크몽 결제를 확인하고 있어요.'};
+  if(!c.dispatchedAt)return{who:'coach',text:'코치가 버크만 검사 안내를 준비하고 있어요.'};
+  if(!c.diagnosisAt)return{who:'me',text:'버크만 검사를 마치고 완료를 알려 주세요.'};
+  if(c.report?.status!=='approved')return{who:'coach',text:'코치가 결과를 보며 코칭을 준비하고 있어요.'};
+  return{who:'me',text:'준비 완료! 예약한 시간에 만나요.'};}
+
+
+const deadlineOf=(a,hours)=>a?a.start-hours*Model.HOUR:null;
+const dueText=(t,label)=>t?'<p class="due'+(state.now>t?' over':'')+'">'+ico('clock')+h(label)+' · '+h(fullTime(t))+(state.now>t?' (지났어요)':'')+'</p>':'';
+const ownerTag=who=>who==='me'?'<span class="owner me">내 차례</span>':who==='coach'?'<span class="owner coach">코치 확인 중</span>':who==='done'?'<span class="owner done">'+ico('check')+'완료</span>':'<span class="owner later">예정</span>';
+
+function clientHome(c){const st=phaseState(c),turn=turnOf(c);
+  const hero='<section class="now-card" aria-label="지금 할 일"><div class="now-top"><span class="eyebrow">'+h(c.name)+'님의 코칭 · '+(st.cur<0?4:st.cur+1)+'/4 단계</span>'+ownerTag(turn.who)+'</div><h1>'+h(turn.text)+'</h1><div class="phase-dots" aria-hidden="true">'+st.phases.map((p,i)=>'<i class="'+(p.done?'done':i===st.cur?'current':'')+'"></i>').join('')+'</div></section>';
+  const body=[phaseBook(c,st),phasePrep(c,st),phaseTest(c,st),phaseSession(c,st)].join('');
+  return hero+'<ol class="phase-list">'+body+'</ol>'+chatTeaser(c);}
+
+const PHASE_MORE={1:'준비 내역 보기',2:'검사 내역 보기'};
+function phaseItem(i,st,title,summary,content,owner){const p=st.phases[i],cls=p.done?'done':i===st.cur?'current':'later';
+  const open=cls==='current';
+  return'<li class="phase '+cls+'"><div class="phase-rail" aria-hidden="true"><span>'+(p.done?ico('check'):i+1)+'</span></div><div class="phase-body"><div class="phase-head"><h2>'+h(title)+'</h2>'+ownerTag(p.done?'done':open?owner:'later')+'</div>'+(summary?'<p class="phase-summary">'+summary+'</p>':'')+(open||p.done&&content&&!PHASE_MORE[i]?'<div class="phase-content">'+content+'</div>':'')+(p.done&&PHASE_MORE[i]&&content?'<details class="phase-more"><summary>'+PHASE_MORE[i]+'</summary>'+content+'</details>':'')+'</div></li>';}
+
+function phaseBook(c,st){const a=st.a;
+  if(!a&&!st.completed)return phaseItem(0,st,'코칭 세션 예약','④ 코칭 세션 날짜를 먼저 정해요. 이 날짜 전까지 ② 준비와 ③ 버크만 검사를 마치면 돼요.',button('코칭 세션 날짜 고르기','booking',{cid:c.id},'primary','calendar')+'<p class="fine">준비 기간을 위해 오늘부터 '+(state.settings.bookLeadDays??3)+'일 뒤 날짜부터 고를 수 있어요. 예약 후에는 '+leadText(state.settings.leadHours)+'까지 직접 변경·취소할 수 있어요.</p>','me');
+  if(!a)return phaseItem(0,st,'코칭 세션 예약','코칭을 마쳤어요.','','me');
+  const late=a.start-state.now<state.settings.leadHours*Model.HOUR;
+  const actions='<div class="actions">'+(late?button('변경·취소 요청','change-request',{cid:c.id},'small'):button('일정 변경','booking',{cid:c.id},'small','calendar')+button('예약 취소','cancel-booking',{cid:c.id},'small quiet'))+'</div>';
+  const extra=(a.rescheduleRequested?note('일정 변경 확인 중 · '+a.rescheduleRequested,'amber'):'')+(late?'<p class="fine">'+leadText(state.settings.leadHours)+'이 지나 변경·취소는 코치에게 요청해 주세요.</p>':'<p class="fine">'+leadText(state.settings.leadHours)+'('+h(fullTime(a.start-state.settings.leadHours*Model.HOUR))+')까지 직접 변경·취소할 수 있어요.</p>');
+  return phaseItem(0,st,'코칭 세션 예약','<strong>'+h(fmt(a.start))+' '+clockTime(a.start)+'</strong> 코칭 세션 · '+a.duration+'분 · 온라인<br>이 날짜 전까지 ② 준비와 ③ 버크만 검사를 마쳐 주세요.',extra+actions,'me');}
+
+function prepRow(title,who,desc,action=''){return'<div class="prep-row '+who+'"><div class="prep-main"><div class="prep-title">'+h(title)+ownerTag(who)+'</div><p>'+desc+'</p>'+action+'</div></div>';}
+
+function surveyQ(q,d){const req=q.required?'<span class="meta">필수</span>':'';
+  if(q.type==='area')return field(q.label,q.key,d[q.key],{area:true,required:q.required,rows:3});
+  if(q.type==='email')return field(q.label,q.key,d[q.key]||'',{type:'email',required:q.required,help:q.help,maxlength:120,placeholder:'name@example.com'});
+  const picked=String(d[q.key]||'').split(', ').filter(Boolean);
+  const opts=q.options.map(o=>'<label class="opt"><input type="'+q.type+'" name="'+q.key+'" value="'+h(o)+'" '+(picked.includes(o)?'checked':'')+' '+(q.required&&q.type==='radio'?'required':'')+'><span>'+h(o)+'</span></label>').join('');
+  const other=q.other?'<label class="opt other"><span>기타</span><input type="text" name="'+q.other+'" value="'+h(d[q.other]||'')+'" maxlength="100" placeholder="직접 입력"></label>':'';
+  return'<fieldset class="field opt-field"><legend class="field-label">'+h(q.label)+req+'</legend><div class="opt-grid '+(q.options.length>4?'cols':'')+'">'+opts+other+'</div></fieldset>';}
+function surveyForm(c){const d=c.survey.draft||{};let html='',group='';
+  for(const q of SURVEY_Q){if(q.group!==group){group=q.group;html+='<div class="survey-group">'+h(group)+'</div>';}html+=surveyQ(q,d);}
+  return'<form data-form="survey" data-cid="'+c.id+'" class="inline-form" novalidate><p class="fine survey-intro">모든 내용은 한국코치협회 윤리규정과 개인정보보호법에 따라 비밀이 보장돼요. 편안하게 작성해 주세요.</p>'+html+'<p class="fine" id="survey-save-label">입력 중인 내용은 자동으로 임시 저장돼요.</p><p class="form-error" role="alert" hidden></p><div class="actions">'+button('임시 저장','survey-save',{cid:c.id},'small quiet')+'<button type="submit" class="btn primary">'+ico('check')+(c.survey.submittedAt?'수정한 설문 제출':'설문 제출')+'</button></div></form>';}
+
+function phasePrep(c,st){
+  const survey=c.survey.submittedAt
+    ?prepRow('사전 설문','done','제출 완료 · '+h(fullTime(c.survey.submittedAt)),'<details class="mini"><summary>답변 수정하기</summary>'+surveyForm(c)+'</details>')
+    :prepRow('사전 설문','me','현재 고민과 바라는 변화를 알려 주시면 코치가 미리 살펴봐요.',surveyForm(c));
+  const due=c.survey.submittedAt?'':dueText(deadlineOf(st.a,state.settings.surveyHours??48),'사전 설문 마감');
+  const pay=prepRow('결제 확인',c.paid?'done':'coach',c.paid?'크몽 결제 확인 완료':'크몽에서 결제하시면 코치가 확인해요. 이 페이지에서 결제·환불은 진행되지 않아요.');
+  const doneCount=[c.survey.submittedAt,c.paid].filter(Boolean).length;
+  return phaseItem(1,st,'준비','2가지 중 '+doneCount+'가지 완료',due+survey+pay,c.survey.submittedAt?'coach':'me');}
+
+function phaseTest(c,st){
+  const send=prepRow('검사 안내 발송',c.dispatchedAt?'done':c.paid?'coach':'later',c.dispatchedAt?'코치가 버크만 검사 안내를 보냈어요 · '+h(fullTime(c.dispatchedAt)):'결제가 확인되면 코치가 버크만 검사 안내를 이메일로 보내드려요.');
+  const answer=c.diagnosisAt?prepRow('검사 응답','done','완료 알림 전달 · '+h(fullTime(c.diagnosisAt))+'<br>결과 리포트(약 33페이지)는 이메일로 발송돼요.')
+    :c.dispatchedAt?prepRow('검사 응답','me','약 30~40분 걸려요. 조용한 환경에서 평소 내 모습대로 응답하고, 다 마치면 아래 버튼을 눌러 주세요.',button('검사를 마쳤어요','diagnosis-done',{cid:c.id},'primary small','check'))
+    :prepRow('검사 응답','later','안내를 받으면 온라인으로 혼자 응답해요. 약 30~40분 걸려요.');
+  const shared=c.report?.status==='approved'&&c.report.shared?'<details class="mini"><summary>코치가 공유한 브리프 보기</summary><div class="text-content">'+h(c.report.brief)+'</div></details>':'';
+  const ready=c.report?.status==='approved'?prepRow('결과 확인 · 코칭 준비','done','코치가 검사 결과와 사전 설문을 보고 코칭 준비를 마쳤어요.',shared)
+    :prepRow('결과 확인 · 코칭 준비',c.diagnosisAt?'coach':'later','검사 결과와 사전 설문을 바탕으로 코치가 세션을 준비해요.');
+  const summary=c.report?.status==='approved'?'검사와 코칭 준비가 끝났어요.':c.diagnosisAt?'코치가 결과를 확인하고 있어요.':c.dispatchedAt?'검사 안내를 보냈어요. 응답을 마치면 알려 주세요.':'성향·흥미·스트레스 반응을 알아보는 온라인 진단이에요.';
+  const due=c.diagnosisAt?'':dueText(deadlineOf(st.a,state.settings.diagnosisHours),'버크만 검사 완료 마감');
+  return phaseItem(2,st,'버크만 검사',summary,due+send+answer+ready,c.dispatchedAt&&!c.diagnosisAt?'me':'coach');}
+
+function phaseSession(c,st){const a=st.a;
+  if(st.completed)return phaseItem(3,st,'코칭 세션','코칭을 마쳤어요. 함께 정한 작은 실천을 일상에서 이어가 보세요.','<p class="fine">후기나 추가로 나누고 싶은 이야기는 대화로 남겨 주세요.</p><div class="actions">'+button('코치에게 이야기 남기기','nav',{page:'chat'},'small','send')+'</div>','me');
+  if(!a)return phaseItem(3,st,'코칭 세션','①에서 날짜를 정하면 여기에 표시돼요. 코치와 Google Meet으로 1:1 대화하며 검사 결과를 함께 해석해요.','','later');
+  const dday=Math.round((Date.parse(Model.dateKey(a.start))-Date.parse(Model.dateKey(state.now)))/Model.DAY);
+  const inWindow=state.now>=a.start-15*Model.MIN&&state.now<=a.start+a.duration*Model.MIN;
+  let join;
+  if(a.attendance==='noshow')join=note('예약한 세션에서 만나 뵙지 못했어요. 후속 일정은 대화에서 상의해 주세요.','amber')+'<div class="actions">'+button('코치와 대화하기','nav',{page:'chat'},'small','send')+'</div>';
+  else if(a.joinSignal)join=note('입장 의사를 전달했어요. (시연: 실제 회의는 열리지 않아요)');
+  else if(inWindow)join=button('Meet 입장하기','join',{cid:c.id},'primary block','arrow');
+  else join='<p class="fine">Meet 입장 버튼은 시작 15분 전에 열려요. 전날과 사흘 전에 안내 메시지도 보내드려요.</p>';
+  const summary='①에서 예약한 일정 · '+(dday>0?'D-'+dday+' · ':dday===0?'오늘 · ':'')+h(fmt(a.start))+' '+clockTime(a.start)+'–'+clockTime(a.start+a.duration*Model.MIN);
+  return phaseItem(3,st,'코칭 세션',summary,'<div class="meeting-token">Meet · '+h(a.meet)+' '+badge('시연용','outline')+'</div>'+join,'me');}
+
+
+function chatTeaser(c){const items=chatItems(c),last=items[items.length-1],pending=clientUnread(c);
+  return'<button type="button" class="chat-teaser" data-action="nav" data-page="chat">'+ico('send')+'<span><strong>궁금한 점은 대화로 물어보세요</strong><em>'+(pending?'코치가 확인 중인 문의 '+pending+'건':last?h(last.preview):'자주 묻는 질문은 바로 답해 드려요.')+'</em></span>'+ico('arrow')+'</button>';}
+
+/* 대화: 문의 + 문자 안내를 한 타임라인으로 */
+function chatItems(c){const items=[];
+  state.sms.filter(m=>m.cid===c.id&&m.status==='sent').forEach(m=>items.push({t:m.deliveredAt,type:'notice',m,preview:m.body}));
+  c.messages.forEach(m=>{items.push({t:m.at,type:'me',m,preview:m.question});if(m.status==='answered')items.push({t:m.answeredAt||m.at,type:'answer',m,preview:m.answer});else items.push({t:m.at+1,type:'pending',m,preview:''});});
+  return items.sort((a,b)=>a.t-b.t);}
+function chatBubble(it){const m=it.m;
+  if(it.type==='notice')return'<div class="msg notice"><div class="msg-meta">'+ico('info')+h(m.kind)+' · '+h(fullTime(it.t))+'</div><p>'+h(m.body)+'</p></div>';
+  if(it.type==='me')return'<div class="msg me"><p>'+h(m.question)+'</p><div class="msg-meta">'+h(fullTime(it.t))+'</div></div>';
+  if(it.type==='answer')return'<div class="msg coach"><div class="msg-meta"><span class="src '+(m.route==='faq'?'faq':'')+'">'+(m.route==='faq'?'확인된 안내 · 바로 답변':'코치 답변')+'</span> · '+h(fullTime(it.t))+'</div><p>'+h(m.answer)+'</p></div>';
+  return'<div class="msg pending">'+ico('clock')+(m.route==='direct'?'가격·환불 관련 문의라 코치가 직접 답변드릴게요.':'코치가 내용을 확인하고 답변드릴게요.')+'</div>';}
+function clientChat(c){const items=chatItems(c);const faqs=state.faq.filter(f=>f.active).slice(0,4);
+  return'<section class="chat card"><div class="chat-head"><div><h1>코치와의 대화</h1><p>자주 묻는 질문은 바로, 판단이 필요한 내용은 코치가 확인하고 답해요. 예약·검사 안내도 여기에 모여요.</p></div></div>'+
+  '<div class="chat-log" aria-live="polite">'+(items.length?items.map(chatBubble).join(''):empty('아직 주고받은 이야기가 없어요.','아래에서 편하게 질문을 남겨 주세요.'))+'</div>'+
+  '<form data-form="question" data-cid="'+c.id+'" class="chat-input">'+(faqs.length?'<div class="chips" aria-label="자주 묻는 질문">'+faqs.map(f=>button(f.question,'question-example',{text:f.question},'small quiet chip')).join('')+'</div>':'')+
+  '<div class="chat-row"><label class="visually-hidden" for="chat-q">코치에게 궁금한 점</label><textarea id="chat-q" name="question" rows="2" maxlength="2000" required placeholder="코칭 준비나 진행에 대해 궁금한 점을 적어 주세요.">'+h(ui.questionDrafts[c.id]||'')+'</textarea><button class="btn primary" type="submit">'+ico('send')+'보내기</button></div></form></section>';}
+
+
+/* ===== 코치 콘솔 — 고객 페이지와 같은 4단계로 보기 ===== */
+const PHASE_NAMES=['① 코칭 세션 예약','② 준비','③ 버크만 검사','④ 코칭 세션'];
+const coachTag=who=>who==='coach'?'<span class="owner coach">코치 할 일</span>':who==='client'?'<span class="owner client">고객 차례</span>':who==='done'?'<span class="owner done">'+ico('check')+'완료</span>':who==='urgent'?'<span class="owner urgent">확인 필요</span>':'<span class="owner later">예정</span>';
+function coachRow(title,who,desc,action=''){return'<div class="prep-row"><div class="prep-main"><div class="prep-title">'+h(title)+coachTag(who)+'</div><p>'+desc+'</p>'+(action?'<div class="actions">'+action+'</div>':'')+'</div></div>';}
+
+/* 지금 코치가 할 일(또는 고객을 기다리는 일) 한 줄 */
+function coachNext(c){const{a,completed}=phaseState(c);
+  if(!c.firstReply)return{who:'coach',text:'크몽 첫 문의에 응답하고 기록해 주세요.'};
+  if(!c.linkIssued)return{who:'coach',text:'고객 전용 페이지 링크를 만들어 크몽 채팅으로 보내 주세요.'};
+  if(completed)return c.reviewDone?{who:'done',text:'코칭을 마쳤어요.'}:{who:'coach',text:'크몽 후기에 답변하고 기록해 주세요.'};
+  if(a?.noShowCandidate&&!a.noShowResolved)return{who:'urgent',text:'세션 입장이 확인되지 않았어요. 참석 여부를 확정해 주세요.'};
+  if(a?.rescheduleRequested)return{who:'urgent',text:'고객의 일정 변경 요청을 확인해 주세요.'};
+  if(!a)return{who:'client',text:'고객이 코칭 세션 날짜를 고르기를 기다리고 있어요.'};
+  if(a.attendance==='present')return{who:'coach',text:'세션이 끝나면 완료로 기록해 주세요.'};
+  if(state.now>=a.start-15*Model.MIN)return{who:'coach',text:'세션 시간이에요. 고객 참석을 확인해 주세요.'};
+  if(!c.paid)return{who:'coach',text:'크몽 결제 내역을 확인하고 기록해 주세요.'};
+  if(!c.dispatchedAt)return{who:'coach',text:'버크만 검사 안내를 발송하고 기록해 주세요.'};
+  if(a.diagnosisAlert&&!c.diagnosisAt&&!a.diagnosisDecision)return{who:'urgent',text:'검사 마감이 지났어요. 예약 유지 또는 일정 조율을 결정해 주세요.'};
+  if(!c.survey.submittedAt&&!c.diagnosisAt)return{who:'client',text:'고객의 사전 설문과 검사 응답을 기다리고 있어요.'};
+  if(!c.diagnosisAt)return{who:'client',text:'고객의 버크만 검사 응답을 기다리고 있어요.'};
+  if(c.report?.status!=='approved')return{who:'coach',text:'리포트를 올리고 코칭 브리프를 확정해 주세요.'};
+  return{who:'client',text:'준비 완료. 예약한 세션을 기다리고 있어요.'};}
+
+function coachJourney(c){const st=phaseState(c),next=coachNext(c);
+  return'<section class="coach-now"><div class="coach-now-top"><span class="eyebrow">지금 · '+(st.cur<0?'코칭 완료':PHASE_NAMES[st.cur])+'</span>'+coachTag(next.who)+'</div><strong>'+h(next.text)+'</strong><div class="phase-steps">'+st.phases.map((p,i)=>'<div class="'+(p.done?'done':i===st.cur?'current':'')+'"><i></i><span>'+PHASE_NAMES[i]+'</span></div>').join('')+'</div></section>';}
+
+function coachPhaseList(c){const st=phaseState(c),a=st.a,last=st.last;
+  const item=(i,summary,rows)=>{const p=st.phases[i],cls=p.done?'done':i===st.cur?'current':'later';
+    return'<li class="phase '+cls+'"><div class="phase-rail" aria-hidden="true"><span>'+(p.done?ico('check'):i+1)+'</span></div><div class="phase-body"><div class="phase-head"><h2>'+h(PHASE_NAMES[i].slice(2))+'</h2>'+(p.done?coachTag('done'):cls==='current'?'<span class="owner now">진행 중</span>':coachTag('later'))+'</div>'+(summary?'<p class="phase-summary">'+summary+'</p>':'')+(p.done?'<details class="phase-more"><summary>처리 내역 보기</summary><div class="phase-content">'+rows+'</div></details>':'<div class="phase-content">'+rows+'</div>')+'</div></li>';};
+
+  /* ① 코칭 세션 예약 */
+  const r1=coachRow('크몽 첫 문의 응답',c.firstReply?'done':'coach','크몽 채팅에서 직접 응대합니다(뮤즈 병행 검토).',c.firstReply?'':button('응답 완료 기록','first-done',{cid:c.id},'small primary'))+
+    coachRow('고객 전용 페이지',c.linkIssued?'done':c.firstReply?'coach':'later','고객 페이지 링크를 크몽 채팅으로 보내면 고객이 직접 날짜를 고릅니다.',c.linkIssued?button('링크 복사','client-link',{cid:c.id},'small','copy'):button('링크 만들기','issue-link',{cid:c.id},'small primary'))+
+    coachRow('코칭 세션 날짜',a||st.completed?'done':c.linkIssued?'client':'later',a?'<strong>'+h(fullTime(a.start))+'</strong> · 변경·취소는 세션 '+(state.settings.leadHours/24)+'일 전까지 고객이 직접'+(a.rescheduleRequested?'<br>'+ico('info')+' 변경 요청: '+h(a.rescheduleRequested):''):'고객은 오늘부터 '+(state.settings.bookLeadDays??3)+'일 뒤 날짜부터 고를 수 있어요.',a?button('일정 변경','booking',{cid:c.id},a.rescheduleRequested?'small primary':'small','calendar')+button('예약 취소','cancel-booking',{cid:c.id},'small quiet'):(c.linkIssued?button('코치가 대신 예약','booking',{cid:c.id},'small','calendar'):''));
+  /* ② 준비 */
+  const surveyDue=deadlineOf(a,state.settings.surveyHours??48);
+  const r2=coachRow('사전 설문',c.survey.submittedAt?'done':a?(surveyDue&&state.now>surveyDue?'urgent':'client'):'later',c.survey.submittedAt?'제출 완료 · '+h(fullTime(c.survey.submittedAt))+(c.survey.answers?.program?' · '+h(c.survey.answers.program):''):(surveyDue?'마감 '+h(fullTime(surveyDue))+(state.now>surveyDue?' · 마감이 지났어요':''):'예약 후 고객이 작성합니다.'),c.survey.submittedAt?button('설문 응답 보기','detail-tab',{tab:'survey'},'small'):'')+
+    coachRow('크몽 결제 확인',c.paid?'done':a?'coach':'later',c.paid?'확인 완료':'크몽 결제 내역을 확인한 뒤 기록해 주세요. 실제 결제·환불은 실행되지 않아요.',c.paid?'':button('결제 확인 기록','pay',{cid:c.id},a?'small primary':'small'));
+  /* ③ 버크만 검사 */
+  const testDue=deadlineOf(a,state.settings.diagnosisHours);
+  const decide=a&&a.diagnosisAlert&&!c.diagnosisAt&&!a.diagnosisDecision?button('예약대로 진행','diagnosis-decision',{cid:c.id,decision:'keep'},'small primary')+button('일정 변경 조율','diagnosis-decision',{cid:c.id,decision:'change'},'small'):'';
+  const rpt=c.report?.status==='approved'?'브리프 확정 완료':c.report?.status==='review'?'AI 브리프 초안 검토 중':c.report?.status==='failed'?'리포트 분석 실패 · 다시 시도해 주세요':c.report?'리포트 분석 중':'고객 검사 완료 후 리포트를 올리면 AI가 사전 설문과 대조해 브리프 초안을 만들어요.';
+  const r3=coachRow('검사 안내 발송',c.dispatchedAt?'done':c.paid?'coach':'later',c.dispatchedAt?'발송 완료 · '+h(fullTime(c.dispatchedAt)):'버크만 사이트에서 발송한 뒤 기록하면 고객에게 검사 유의사항이 안내돼요.',c.dispatchedAt?'':(c.paid?button('발송 완료 기록','dispatch',{cid:c.id},'small primary'):disabledButton('결제 확인 후 발송','결제를 먼저 확인해 주세요.')))+
+    coachRow('고객 검사 응답',c.diagnosisAt?'done':decide?'urgent':c.dispatchedAt?'client':'later',c.diagnosisAt?'고객 완료 알림 · '+h(fullTime(c.diagnosisAt)):(testDue?'마감 '+h(fullTime(testDue))+' (세션 '+(state.settings.diagnosisHours/24)+'일 전)':'')+(decide?' · 마감이 지났어요. 예약 유지 여부를 결정해 주세요.':a?.diagnosisDecision==='keep'?' · 예약 유지로 결정함':''),decide)+
+    coachRow('리포트 · 코칭 브리프',c.report?.status==='approved'?'done':c.diagnosisAt?'coach':'later',rpt,c.diagnosisAt?button(c.report?.status==='approved'?'브리프 보기':'리포트·브리프','detail-tab',{tab:'brief'},c.report?.status==='approved'?'small':'small primary','arrow'):'');
+  /* ④ 코칭 세션 */
+  let attend='';
+  if(a){if(a.attendance==='present')attend=state.now>=a.start+a.duration*Model.MIN?button('세션 완료','complete',{cid:c.id},'small primary','check'):disabledButton('세션 완료','예정 종료 시점 이후 완료 처리할 수 있습니다.');
+    else if(a.attendance!=='noshow'){attend=(state.now>=a.start?button('참석 확인','attendance',{cid:c.id,value:'present'},'small primary','check'):disabledButton('참석 확인','세션 시작 후 기록할 수 있습니다.'))+(a.noShowCandidate&&!a.noShowResolved?button('노쇼 확정·재안내','attendance',{cid:c.id,value:'noshow'},'small danger'):'');}}
+  const sessionDesc=st.completed?'세션 완료 · '+h(fullTime(last.start)):a?h(fullTime(a.start))+' · Meet '+h(a.meet)+(a.joinSignal?' · 고객 입장 의사 전달됨':'')+(a.attendance==='noshow'?' · 노쇼 확정':a.attendance==='present'?' · 참석 확인':''):'예약 후 표시돼요.';
+  const r4=coachRow('세션 진행',st.completed?'done':a?.noShowCandidate&&!a.noShowResolved?'urgent':a&&state.now>=a.start-15*Model.MIN?'coach':'later',sessionDesc,attend)+
+    coachRow('크몽 후기 답변',c.reviewDone?'done':st.completed?'coach':'later','코칭 완료 후 크몽 후기에 직접 답변해요(뮤즈 병행 검토).',st.completed&&!c.reviewDone?button('후기 답변 완료 기록','review-done',{cid:c.id},'small primary'):'');
+  const s1=a?h(fmt(a.start))+' '+clockTime(a.start)+' 예약':st.completed?'코칭 완료':'고객 예약 대기';
+  const s2=[c.survey.submittedAt,c.paid].filter(Boolean).length+'/2 완료';
+  const s3=c.report?.status==='approved'?'브리프 확정':c.diagnosisAt?'리포트·브리프 준비':c.dispatchedAt?'고객 응답 대기':'발송 전';
+  const s4=st.completed?'완료':a?(()=>{const d=Math.round((Date.parse(Model.dateKey(a.start))-Date.parse(Model.dateKey(state.now)))/Model.DAY);return d>0?'D-'+d:d===0?'오늘':'';})():'';
+  return'<ol class="phase-list coach-phases">'+item(0,s1,r1)+item(1,s2,r2)+item(2,s3,r3)+item(3,s4,r4)+'</ol>';}
+
+/* 미리보기 등 폼 전송이 막힌 환경에서도 동작하도록: 제출 버튼 클릭을 스크립트 제출로 처리 */
+document.addEventListener('click',event=>{const btn=event.target.closest('button[type="submit"]');if(!btn)return;const form=btn.closest('form[data-form]');if(!form)return;event.preventDefault();
+  if(form.dataset.form==='survey'){const miss=surveyMissing(formObject(form));const box=form.querySelector('.form-error');
+    if(miss.length){if(box){box.textContent='필수 항목을 입력해 주세요: '+miss.join(', ');box.hidden=false;}const first=SURVEY_Q.find(q=>miss.includes(q.short||q.label));const el=first&&form.querySelector('[name="'+first.key+'"]');if(el){el.scrollIntoView({behavior:'smooth',block:'center'});el.focus({preventScroll:true});}return;}
+    if(box)box.hidden=true;}
+  form.dispatchEvent(new Event('submit',{bubbles:true,cancelable:true}));},true);
+/* 대화 화면은 항상 최신 메시지가 보이도록 */
+{const _render=render;render=function(){_render.apply(this,arguments);const l=document.querySelector('.chat-log');if(l)l.scrollTop=l.scrollHeight;};}
+
 function openModal(title,body,wide=false){$('modal-title').textContent=title;$('modal-body').innerHTML=body;$('modal').classList.toggle('wide-dialog',wide);if(!$('modal').open)$('modal').showModal();}
 function closeModal(){if($('modal').open)$('modal').close();}
 function confirmAction(title,description,text,action,data={},tone='primary'){openModal(title,'<p>'+h(description)+'</p><div class="modal-actions">'+button('돌아가기','close-modal')+button(text,action,data,tone)+'</div>');}
 function bookingModal(cid){const c=clientById(cid);if(!c)return;ui.bookingClient=cid;ui.slot=null;ui.selectedDay=null;for(let i=0;i<30;i++){const day=Model.dateKey(state.now+i*Model.DAY);if(Model.slots(state,cid,day).length){ui.selectedDay=day;break;}}
   openModal((Model.active(c)?'일정 변경':'코칭 일정 예약')+' · '+c.name,'<div id="booking-body"></div>');renderBookingBody();}
-function renderBookingBody(){const c=clientById(ui.bookingClient),a=Model.active(c),days=[];for(let i=0;i<30;i++){const d=Model.dateKey(state.now+i*Model.DAY);if(![0,6].includes(new Date(Model.at(d,'09:00')+9*Model.HOUR).getUTCDay()))days.push(d);}const slots=ui.selectedDay?Model.slots(state,c.id,ui.selectedDay):[];
-  $('booking-body').innerHTML='<p class="subtle">세션 '+state.settings.duration+'분 · '+state.settings.buffer+'분 간격 · 시작 '+state.settings.leadHours+'시간 전까지 예약·변경 가능<br>표시 기준: 한국 시간(KST)</p><div class="slot-days" role="group" aria-label="예약 날짜">'+days.map(day=>{const t=Model.at(day,'09:00');return'<button type="button" class="day-button '+(ui.selectedDay===day?'selected':'')+'" data-action="book-day" data-day="'+day+'" aria-pressed="'+(ui.selectedDay===day)+'">'+fmt(t,{month:undefined,day:undefined,weekday:'short'})+'<b>'+Number(day.slice(-2))+'</b>'+Number(day.slice(5,7))+'월</button>';}).join('')+'</div><div class="slot-grid" role="group" aria-label="예약 가능 시간">'+(slots.length?slots.map(t=>'<button type="button" class="slot-button '+(ui.slot===t?'selected':'')+'" data-action="book-slot" data-time="'+t+'" aria-pressed="'+(ui.slot===t)+'">'+clockTime(t)+'</button>').join(''):'<p class="subtle" style="grid-column:1/-1">이 날짜에 예약 가능한 시간이 없습니다.</p>')+'</div><div class="selected-slot">'+(ui.slot?h(fullTime(ui.slot))+' · '+state.settings.duration+'분 선택':'편한 날짜와 시간을 선택해 주세요.')+'</div>'+(a?note('기존 '+fullTime(a.start)+' 예약은 새 일정 확정 후 변경됩니다. 기존 Meet 정보와 예정 문자는 함께 종료됩니다.'):'')+'<div class="modal-actions">'+button('돌아가기','close-modal')+'<button type="button" class="btn primary" data-action="book-confirm" '+(!ui.slot?'disabled':'')+'>'+ico('check')+(a?'변경 확정':'예약 확정')+'</button></div>';
+function renderBookingBody(){const c=clientById(ui.bookingClient),a=Model.active(c),days=[];for(let i=(state.settings.bookLeadDays??3);i<30;i++){const d=Model.dateKey(state.now+i*Model.DAY);if(![0,6].includes(new Date(Model.at(d,'09:00')+9*Model.HOUR).getUTCDay()))days.push(d);}const slots=ui.selectedDay?Model.slots(state,c.id,ui.selectedDay):[];
+  $('booking-body').innerHTML='<p class="subtle">고르시는 날짜가 <b>④ 코칭 세션</b> 날짜예요. 그 전까지 사전 설문·결제·버크만 검사를 준비할 수 있도록 '+(state.settings.bookLeadDays??3)+'일 뒤부터 예약할 수 있어요.<br>세션 '+state.settings.duration+'분 · '+leadText(state.settings.leadHours)+'까지 직접 변경·취소 · 한국 시간(KST)</p><div class="slot-days" role="group" aria-label="예약 날짜">'+days.map(day=>{const t=Model.at(day,'09:00');return'<button type="button" class="day-button '+(ui.selectedDay===day?'selected':'')+'" data-action="book-day" data-day="'+day+'" aria-pressed="'+(ui.selectedDay===day)+'">'+fmt(t,{month:undefined,day:undefined,weekday:'short'})+'<b>'+Number(day.slice(-2))+'</b>'+Number(day.slice(5,7))+'월</button>';}).join('')+'</div><div class="slot-grid" role="group" aria-label="예약 가능 시간">'+(slots.length?slots.map(t=>'<button type="button" class="slot-button '+(ui.slot===t?'selected':'')+'" data-action="book-slot" data-time="'+t+'" aria-pressed="'+(ui.slot===t)+'">'+clockTime(t)+'</button>').join(''):'<p class="subtle" style="grid-column:1/-1">이 날짜에 예약 가능한 시간이 없습니다.</p>')+'</div><div class="selected-slot">'+(ui.slot?h(fullTime(ui.slot))+' · '+state.settings.duration+'분 선택':'편한 날짜와 시간을 선택해 주세요.')+'</div>'+(a?note('기존 '+fullTime(a.start)+' 예약은 새 일정 확정 후 변경됩니다. 기존 Meet 정보와 예정 문자는 함께 종료됩니다.'):'')+'<div class="modal-actions">'+button('돌아가기','close-modal')+'<button type="button" class="btn primary" data-action="book-confirm" '+(!ui.slot?'disabled':'')+'>'+ico('check')+(a?'변경 확정':'예약 확정')+'</button></div>';
 }
 function clockModal(){const c=selectedClient(),a=Model.active(c);openModal('시간을 움직여 흐름을 확인해요','<p>이 파일의 시연 시간만 변경합니다. 실제 알림은 전송하지 않으며, 세션 시작이 지난 리마인드는 발송하지 않고 종료합니다.</p><div class="soft-panel"><strong>현재 · '+h(fullTime(state.now))+'</strong><p>선택 고객 · '+h(c.name)+(a?'<br>예약 · '+h(fullTime(a.start)):' · 예약 전')+'</p></div><div class="actions" style="margin-top:17px">'+button('+1시간','advance',{time:state.now+Model.HOUR},'small')+button('+24시간','advance',{time:state.now+Model.DAY},'small')+(a?[['진단 확인 시점',a.start-state.settings.diagnosisHours*Model.HOUR],['두 번째 리마인드',a.start-state.settings.reminder2*Model.HOUR],['입장 시점',a.start-15*Model.MIN],['세션 시작',a.start],['노쇼 확인 시점',a.start+state.settings.noShowMin*Model.MIN],['세션 종료',a.start+a.duration*Model.MIN]].map(([label,time])=>time>state.now?button(label,'advance',{time},'small soft'):disabledButton(label,'이미 지난 시점입니다.')).join(''):'')+'</div><form data-form="clock" style="margin-top:20px">'+field('직접 시연 시간 지정','time',Model.dateKey(state.now)+'T'+Model.timeKey(state.now),{type:'datetime-local',required:true})+'<button class="btn primary" type="submit">이 시간으로 이동</button></form><div style="margin-top:17px">'+note('시간은 앞으로만 이동합니다. 처음 상태로 돌아가려면 운영 설정의 초기화를 사용해 주세요.')+'</div>');}
 function guideModal(){const steps=[['첫 응답·링크','코치가 크몽 응답 완료를 기록하고 고객 전용 페이지를 준비합니다.'],['고객 예약','상단 고객 화면에서 가능한 시간을 선택합니다. 시연용 Meet와 문자 기록이 생깁니다.'],['사전 설문','고객이 임시 저장하거나 제출합니다. 코치는 제출된 응답만 확인합니다.'],['결제·검사 발송','코치 상세 화면에서 크몽 결제를 확인하고 외부 발송 완료를 기록합니다.'],['진단 완료','고객이 별도 검사를 마쳤다고 알리면 리포트 업로드 할 일이 생성됩니다.'],['리포트·브리프','코치가 샘플 리포트를 등록하거나 파일을 선택해 분석·실패·재시도를 시연합니다. 브리프는 검토 후 확정합니다.'],['세션 준비·리마인드','시간 시연에서 예약 전 알림 시점으로 이동해 문자와 진단 미완료 할 일을 확인합니다.'],['입장·노쇼 판단','고객의 입장 의사와 코치의 실제 참석 확인은 별도입니다. 노쇼는 코치가 확정합니다.'],['세션 완료·후기','종료 시점에 참석 확인된 세션을 완료하고 크몽 후기 답변 완료를 기록합니다.'],['상시 문의·FAQ','고객의 준비물 질문은 기존 FAQ로, 새 고민은 승인 대기로, 가격·환불은 직접 답변으로 이어집니다.']];openModal('두 화면으로 체험하는 코칭 여정','<p>고객 화면과 코치 화면은 같은 시연 데이터를 사용합니다. 첫 고객 김민지는 시작 전 상태이며, 다른 고객들은 중간 단계의 예시입니다.</p><div class="workflow-map">'+steps.map(([title,desc],i)=>'<div class="workflow-item"><span class="step-number">'+(i+1)+'</span><div><strong>'+title+'</strong><p>'+desc+'</p></div></div>').join('')+'</div><div class="modal-actions">'+button('닫기','close-modal')+button('김민지 고객으로 시작','start-guide',{cid:state.clients[0].id},'primary','arrow')+'</div>',true);}
-function linkModal(cid){const c=clientById(cid);if(!c.linkIssued){if(!act({type:'ISSUE_LINK',cid},'시연용 고객 링크를 만들었어요.'))return;}const url=location.href.split('#')[0]+'#customer='+encodeURIComponent(c.id);openModal('고객 전용 시연 링크','<p>'+h(c.name)+'님의 고객 화면을 같은 HTML 파일에서 여는 링크입니다. 별도 로그인·실제 고객 인증 기능은 포함하지 않습니다.</p>'+field('전용 링크','customerLink',url,{help:'같은 파일·브라우저 기준입니다. 다른 기기에서는 고객 데이터가 공유되지 않습니다.'})+'<div class="modal-actions">'+button('링크 복사','copy-link',{cid},'','copy')+button('고객 화면 열기','customer-view',{cid},'primary','arrow')+'</div>');}
+function linkModal(cid){const c=clientById(cid);if(!c.linkIssued){if(!act({type:'ISSUE_LINK',cid},'시연용 고객 링크를 만들었어요.'))return;}const url=new URL('client.html',location.href).href.split('#')[0]+'#customer='+encodeURIComponent(c.id);openModal('고객 전용 시연 링크','<p>'+h(c.name)+'님의 고객 페이지(client.html)에서 여는 링크입니다. 별도 로그인·실제 고객 인증 기능은 포함하지 않습니다.</p>'+field('전용 링크','customerLink',url,{help:'같은 파일·브라우저 기준입니다. 다른 기기에서는 고객 데이터가 공유되지 않습니다.'})+'<div class="modal-actions">'+button('링크 복사','copy-link',{cid},'','copy')+button('고객 화면 열기','customer-view',{cid},'primary','arrow')+'</div>');}
 function reportUploadModal(cid){const c=clientById(cid);openModal('리포트 등록 · '+c.name,'<p>PDF·TXT·DOCX, 최대 10MB. 파일 내용은 읽거나 전송하지 않고 이름·크기만 저장합니다. 실제 결과 해석을 대신하지 않는 시연용 브리프를 만듭니다.</p><form data-form="report" data-cid="'+cid+'"><label class="field"><span class="field-label">리포트 파일</span><input type="file" name="file" accept=".pdf,.txt,.docx" required></label><label class="check-label"><input type="checkbox" name="fail">분석 실패 상황을 먼저 시연</label><div class="modal-actions">'+button('돌아가기','close-modal')+'<button type="submit" class="btn primary">브리프 생성 시연</button></div></form>');}
 function scheduleReports(){for(const c of state.clients){if(c.report?.status!=='processing')continue;const key=state.runId+':'+c.report.id;if(ui.reportTimers.has(key))continue;const run=state.runId,id=c.report.id;const timer=setTimeout(()=>{ui.reportTimers.delete(key);if(state.runId!==run)return;const current=clientById(c.id);if(current?.report?.id!==id||current.report.status!=='processing')return;act({type:'REPORT_RESULT',cid:c.id,reportId:id},current.report.fail?'분석 실패 시연입니다. 재시도할 수 있어요.':'시연용 브리프가 준비되었어요.',{actor:{role:'coach'}});},850);ui.reportTimers.set(key,timer);}}
 async function copyText(text){try{if(navigator.clipboard&&window.isSecureContext)await navigator.clipboard.writeText(text);else{const t=document.createElement('textarea');t.value=text;t.style.cssText='position:fixed;left:-9999px;top:0';document.body.appendChild(t);t.select();let ok=false;try{ok=document.execCommand('copy');}finally{t.remove();}if(!ok)throw new Error('copy failed');}toast('복사했어요.');}catch{toast('복사 권한을 확인하거나 내용을 직접 선택해 복사해 주세요.',true);}}
@@ -412,7 +704,7 @@ document.addEventListener('click',async event=>{
     case 'first-done':if(act({type:'FIRST_DONE',cid},'외부 첫 응답 완료를 기록했어요.'))closeModal();break;
     case 'issue-link':act({type:'ISSUE_LINK',cid},'고객 전용 시연 페이지를 준비했어요.');break;
     case 'client-link':linkModal(cid);break;
-    case 'copy-link':await copyText(location.href.split('#')[0]+'#customer='+encodeURIComponent(cid));break;
+    case 'copy-link':await copyText(new URL('client.html',location.href).href.split('#')[0]+'#customer='+encodeURIComponent(cid));break;
     case 'pay':confirmAction('크몽 결제 확인','외부 결제 내역을 확인한 사실을 기록합니다. 이 버튼으로 결제나 청구가 실행되지 않습니다.','확인 완료로 기록','confirm-pay',{cid});break;
     case 'confirm-pay':if(act({type:'PAY',cid},'결제 확인을 기록했어요.'))closeModal();break;
     case 'dispatch':confirmAction('버크만 발송 완료 기록','외부에서 검사를 직접 발송한 후 누르는 버튼입니다. 완료 기록과 함께 진단 유의사항 문자를 시연합니다.','발송 완료로 기록','confirm-dispatch',{cid});break;
@@ -456,7 +748,7 @@ document.addEventListener('click',async event=>{
     case 'restore':try{const raw=localStorage.getItem(STORAGE_KEY+'.backup');if(!raw)throw new Error('복구할 백업이 없습니다.');const restored=JSON.parse(raw);if(restored.schema!==3||!Array.isArray(restored.clients))throw new Error('이 시연에서 사용할 수 없는 백업입니다.');localStorage.setItem(STORAGE_KEY+'.backup',JSON.stringify(state));state=Model.reconcile(restored);ui.client=state.clients[0].id;ui.replyDrafts=state.replyDrafts||{};ui.briefDrafts=state.briefDrafts||{};persist();closeModal();render();toast('백업한 시연 상태를 복구했어요.');}catch(error){toast(error.message,true);}break;
   }
 });
-const formObject=form=>Object.fromEntries(new FormData(form).entries());
+const formObject=form=>{const o={};for(const [k,v] of new FormData(form).entries())o[k]=k in o?o[k]+', '+v:v;return o;};
 document.addEventListener('submit',event=>{
   const form=event.target.closest('[data-form]');if(!form)return;event.preventDefault();const d=form.dataset,v=formObject(form),cid=d.cid||ui.client;
   switch(d.form){
@@ -469,7 +761,7 @@ document.addEventListener('submit',event=>{
     case 'reply':if(act({type:'REPLY',cid,messageId:d.message,answer:v.answer,addFaq:!!form.elements.addFaq?.checked,faqQuestion:v.faqQuestion,keywords:v.keywords},'검토한 답변을 고객 화면에 공개했어요.')){delete ui.replyDrafts[d.message];state.replyDrafts=ui.replyDrafts;persist();}break;
     case 'faq':if(act({type:'FAQ_SAVE',id:d.id,...v},'FAQ를 수정했어요.'))closeModal();break;
     case 'change-request':if(act({type:'REQUEST_CHANGE',cid,reason:v.reason},'코치에게 요청을 전달했어요. 예약은 확인 전까지 유지됩니다.'))closeModal();break;
-    case 'settings':{const values={};for(const key of ['duration','buffer','leadHours','reminder1','reminder2','diagnosisHours','noShowMin','openHour','closeHour'])values[key]=Number(v[key]);values.failNextSms=form.elements.failNextSms.checked;act({type:'SETTINGS',values},'운영 설정을 저장했어요.');break;}
+    case 'settings':{const values={};for(const key of ['duration','buffer','leadHours','bookLeadDays','surveyHours','reminder1','reminder2','diagnosisHours','noShowMin','openHour','closeHour'])values[key]=Number(v[key]);values.failNextSms=form.elements.failNextSms.checked;act({type:'SETTINGS',values},'운영 설정을 저장했어요.');break;}
     case 'clock':if(act({type:'TIME',now:Model.at(v.time.slice(0,10),v.time.slice(11,16))},'시연 시간을 이동했어요.',{actor:{role:'demo'}}))closeModal();break;
   }
 });

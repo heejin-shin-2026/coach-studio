@@ -1,7 +1,8 @@
 # coach-studio — 1인 코치 운영 스튜디오
 
 코치 콘솔과 고객 페이지를 분리한 정적 웹 페이지.
-원본 시연 파일(`coach-studio.html`, 단일 HTML)에서 빌드 스크립트로 나눈 것이다.
+두 페이지는 각자 `PAGE_ROLE`('coach' / 'client')로 역할이 고정된 별도 파일이다.
+코치 페이지의 "고객 화면" 버튼은 `client.html`을 새 탭으로 연다.
 
 ## 페이지
 
@@ -12,21 +13,26 @@
 같은 origin에서는 두 페이지가 브라우저 저장소(localStorage)를 공유해 같은 데이터를 본다.
 다른 기기·브라우저와는 공유되지 않는다 — 백엔드 연결 단계에서 해결할 부분이다.
 
-## 빌드
+## 유지 방식
 
-원본 파일을 수정하면 다시 나눈다.
+두 페이지는 직접 편집한다. 새 파일을 올린 뒤 동기화한다.
 
 ```sh
 python3 build.py
 ```
 
-원본: `~/workspace/user/files/coach-studio.html` (이 저장소에는 포함하지 않음)
+`build.py`는 `~/workspace/user/files/`의 최신 `coach.html`/`client.html`을
+이 디렉터리로 복사하고(PAGE_ROLE과 공통 저장 키를 검증), `index.html`을 다시 만든다.
+예전 단일 파일(`coach-studio.html`)에서 나누던 방식은 2026-11-21부로 쓰지 않는다.
 
 ## 배포
 
 Vercel 정적 사이트. 프레임워크 없음. GitHub 저장소 연결 후 자동 배포.
+프로덕션: https://coach-studio-ten.vercel.app/
 
 ## 상태
 
 - 시연 단계. 비밀번호 없음. 실제 고객 데이터 없음 (가짜 고객 6명).
+- 2026-11-21 고객 페이지 v2: "지금" 카드, 4단계 진행 표시, 단계별 담당자(나/코치) 표시.
+  저장 키가 v4로 바뀌어 기존 브라우저의 v3 시연 데이터는 새 버전에서 보이지 않는다.
 - 백엔드(Supabase + API), 크몽 자동 대응은 다음 단계.

@@ -1,36 +1,27 @@
 #!/usr/bin/env python3
-"""coach-studio.html (단일 시연 파일) -> 코치용 / 고객용 두 페이지 + 안내 페이지.
+"""최신 coach.html / client.html 업로드본을 프로젝트로 동기화한다.
 
-- coach.html : 코치 콘솔 기본. 역할 전환 버튼 숨김.
-- client.html: 고객 페이지 기본. 역할 전환 버튼 숨김.
-- index.html: 두 페이지로 가는 안내 페이지.
+2026-11-21부터 두 페이지는 단일 파일에서 나누는 방식이 아니라,
+각자 PAGE_ROLE('coach' / 'client')로 역할이 고정된 별도 파일로 유지된다.
+코치 페이지의 "고객 화면" 버튼은 client.html을 새 탭으로 연다.
 
-원본 파일은 건드리지 않는다. 같은 origin이면 localStorage가 공유돼
-두 페이지가 같은 데이터를 본다(같은 브라우저 기준).
+사용법: 새 파일을 ~/workspace/user/files/ 에 올린 뒤
+    python3 build.py
+를 실행하면 이 디렉터리의 coach.html / client.html이 교체되고
+index.html(안내 페이지)이 다시 만들어진다.
 """
+import hashlib
 import pathlib
 import sys
 
-SRC = pathlib.Path.home() / "workspace/user/files/coach-studio.html"
+UPLOADS = pathlib.Path.home() / "workspace/user/files"
 OUT = pathlib.Path(__file__).resolve().parent
 
-HIDE_SWITCH = "<style>.role-switch{display:none!important}</style>\n</head>"
+FILES = (("coach.html", "coach"), ("client.html", "client"))
 
 
-def build(source: str, *, role: str, page: str, title: str) -> str:
-    out = source
-    # 1) 제목
-    old_title = "<title>stride — 연결되는 코칭 스튜디오</title>"
-    assert out.count(old_title) == 1, "title anchor not found exactly once"
-    out = out.replace(old_title, f"<title>{title}</title>")
-    # 2) 역할 전환 버튼 숨김 (두 페이지로 분리했다는 것을 UI로 고정)
-    assert out.count("</head>") == 1
-    out = out.replace("</head>", HIDE_SWITCH, 1)
-    # 3) 기본 역할/페이지
-    old_ui = "const ui={role:'coach',page:'dashboard',"
-    assert out.count(old_ui) == 1, "ui anchor not found exactly once"
-    out = out.replace(old_ui, f"const ui={{role:'{role}',page:'{page}',", 1)
-    return out
+def sha256(path: pathlib.Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
 def index_page() -> str:
@@ -70,15 +61,22 @@ a.card span{font-size:12px;color:#7d8976;line-height:1.7}
 
 
 def main() -> int:
-    source = SRC.read_text(encoding="utf-8")
-    coach = build(source, role="coach", page="dashboard", title="stride — 코치 콘솔")
-    client = build(source, role="client", page="home", title="stride — 고객 페이지")
-    (OUT / "coach.html").write_text(coach, encoding="utf-8")
-    (OUT / "client.html").write_text(client, encoding="utf-8")
+    keys = set()
+    for name, role in FILES:
+        src = UPLOADS / name
+        assert src.exists(), f"missing upload: {src}"
+        text = src.read_text(encoding="utf-8")
+        assert f"PAGE_ROLE='{role}'" in text, f"{name}: PAGE_ROLE='{role}' not found"
+        for line in text.splitlines():
+            if "STORAGE_KEY=" in line:
+                keys.add(line.strip())
+        dest = OUT / name
+        dest.write_text(text, encoding="utf-8")
+        print(name, dest.stat().st_size, "bytes", sha256(dest)[:12])
+    assert len(keys) == 1, f"storage keys differ between pages: {keys}"
+    print("shared storage key:", next(iter(keys)))
     (OUT / "index.html").write_text(index_page(), encoding="utf-8")
-    for name in ("coach.html", "client.html", "index.html"):
-        p = OUT / name
-        print(name, p.stat().st_size, "bytes")
+    print("index.html", (OUT / "index.html").stat().st_size, "bytes")
     return 0
 
 
