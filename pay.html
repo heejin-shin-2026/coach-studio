@@ -48,6 +48,7 @@ a{color:#2f6b4f}
   <label>이메일<input id="customerEmail" type="email" autocomplete="email" placeholder="example@email.com"></label>
   <label>연락처<input id="customerPhone" inputmode="tel" autocomplete="tel" placeholder="010-1234-5678"></label>
   <button class="pay" id="payBtn" disabled>결제하기</button>
+  <div id="pay-status" class="note" style="white-space:pre-wrap"></div>
   <p class="note">결제 후 코치가 버크만 진단 링크를 이메일로 보내드려요. 사전설문은 코칭 1일 전까지 작성해 주세요.<br>
   문의는 크몽 상품 페이지(https://kmong.com/gig/605952)에서 해 주세요.</p>
 </div>
@@ -118,11 +119,14 @@ async function requestPayment() {
   if (!name) { alert('이름을 입력해 주세요.'); return; }
   if (!email || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { alert('이메일을 정확히 입력해 주세요.'); return; }
   if (!phone) { alert('연락처를 입력해 주세요.'); return; }
+  logStatus('결제 요청 시작… (TossPayments: ' + typeof TossPayments + ', 키: ' + (clientKey ? '있음' : '없음') + ')');
   const orderId = 'chae-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 8);
   sessionStorage.setItem('chae-pay-order', JSON.stringify({ orderId, productId: p.id, customerName: name, customerEmail: email, customerPhone: phone }));
   const tossPayments = TossPayments(clientKey);
   const payment = tossPayments.payment({ customerKey: TossPayments.ANONYMOUS });
-  await payment.requestPayment({
+  logStatus('결제창 호출 중…');
+  const timeout = new Promise((_, rej) => setTimeout(() => rej(new Error('TIMEOUT: 결제창이 20초 안에 열리지 않았어요. 팝업 차단을 확인해 주세요.')), 20000));
+  await Promise.race([payment.requestPayment({
     method: 'CARD',
     amount: { currency: 'KRW', value: p.price },
     orderId,
@@ -133,7 +137,12 @@ async function requestPayment() {
     customerName: name,
     customerMobilePhone: phone,
     card: { flowMode: 'DEFAULT' },
-  });
+  }), timeout]);
+}
+
+function logStatus(msg) {
+  const el = $('pay-status');
+  el.textContent = (el.textContent ? el.textContent + '\n' : '') + msg;
 }
 
 async function confirmPayment() {
@@ -183,7 +192,7 @@ if (step === 'success') {
   $('fail-msg').textContent = '결제가 취소되거나 실패했어요. (' + (params.get('code') || '') + ' ' + (params.get('message') || '') + ')';
 } else {
   init();
-  $('payBtn').addEventListener('click', () => { requestPayment().catch((e) => { alert('결제창을 열 수 없어요. ' + (e && e.message ? e.message : '')); }); });
+  $('payBtn').addEventListener('click', () => { requestPayment().catch((e) => { logStatus('결제창 오류: ' + (e && e.name ? e.name : 'Error') + ' / 코드: ' + (e && e.code ? e.code : '(없음)') + ' / ' + (e && e.message ? e.message : '')); alert('결제창을 열 수 없어요. ' + (e && e.message ? e.message : '')); }); });
 }
 </script>
 </body>
