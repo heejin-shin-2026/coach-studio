@@ -47,8 +47,9 @@ Vercel 정적 사이트. 프레임워크 없음. GitHub 저장소 연결 후 자
   (zzangparty@gmail.com)로 넘긴다. 실제 크몽 인박스 답장은 이 챗봇이 보내지 않는다.
   코치가 크몽에서 직접 답장한다(기존 ping-to-reply 모델 유지).
 - 주의: `build.py`는 업로드된 `client.html`로 덮어쓴다. 새 고객 페이지를 동기화하면
-  챗봇 위젯(`#cb-btn`, `#cb-panel`)과 CSP `connect-src 'self'` 설정이 사라지니,
-  동기화 뒤 위젯을 다시 넣어야 한다. `api/chat.js`는 `client.html`과 별개 파일이라
+  챗봇 위젯(`#cb-btn`, `#cb-panel`)과 CSP `connect-src 'self'` 설정, 그리고
+  준비 단계 '결제 확인' 행의 직접 결제 버튼(`./pay.html` 링크)이 사라지니,
+  동기화 뒤 세 가지를 다시 넣어야 한다. `api/chat.js`는 `client.html`과 별개 파일이라
   동기화의 영향을 받지 않는다.
 
 ## 플랫폼 결제 모듈 (2026-12-05, 토스페이먼츠 테스트 모드 MVP)

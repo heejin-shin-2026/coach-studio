@@ -556,7 +556,7 @@ function phasePrep(c,st){
     ?prepRow('사전 설문','done','제출 완료 · '+h(fullTime(c.survey.submittedAt)),'<details class="mini"><summary>답변 수정하기</summary>'+surveyForm(c)+'</details>')
     :prepRow('사전 설문','me','현재 고민과 바라는 변화를 알려 주시면 코치가 미리 살펴봐요.',surveyForm(c));
   const due=c.survey.submittedAt?'':dueText(deadlineOf(st.a,state.settings.surveyHours??48),'사전 설문 마감');
-  const pay=prepRow('결제 확인',c.paid?'done':'coach',c.paid?'크몽 결제 확인 완료':'크몽에서 결제하시면 코치가 확인해요. 이 페이지에서 결제·환불은 진행되지 않아요.');
+  const pay=prepRow('결제 확인',c.paid?'done':'coach',c.paid?'크몽 결제 확인 완료':'크몽에서 결제하시면 코치가 확인해요. 이 페이지에서 바로 결제할 수도 있어요.',c.paid?'':'<div class="actions"><a class="btn primary" href="./pay.html">직접 결제하기</a></div>');
   const doneCount=[c.survey.submittedAt,c.paid].filter(Boolean).length;
   return phaseItem(1,st,'준비','2가지 중 '+doneCount+'가지 완료',due+survey+pay,c.survey.submittedAt?'coach':'me');}
 
