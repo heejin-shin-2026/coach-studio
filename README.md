@@ -50,3 +50,24 @@ Vercel 정적 사이트. 프레임워크 없음. GitHub 저장소 연결 후 자
   챗봇 위젯(`#cb-btn`, `#cb-panel`)과 CSP `connect-src 'self'` 설정이 사라지니,
   동기화 뒤 위젯을 다시 넣어야 한다. `api/chat.js`는 `client.html`과 별개 파일이라
   동기화의 영향을 받지 않는다.
+
+## 플랫폼 결제 모듈 (2026-12-05, 토스페이먼츠 테스트 모드 MVP)
+
+- 결제 페이지 `pay.html` (독립 페이지 — `build.py`가 건드리지 않는다).
+  상품 선택(STANDARD 76,000원 / DELUXE 126,000원 / PREMIUM 170,000원) → 이름·이메일·
+  연락처 입력 → 토스 결제창(카드) → 성공 페이지에서 승인 → 주문 알림.
+- `api/payment-config.js` — `GET /api/payment-config`가 토스 클라이언트 키(공개용)와
+  상품 목록을 돌려준다. 키가 없으면 `configured:false`를 돌려주고 결제 버튼이 막힌다.
+- `api/payment-confirm.js` — `POST /api/payment-confirm`가 금액을 서버 상품 가격표와
+  대조한 뒤 `TOSS_SECRET_KEY`로 토스 승인 API를 호출한다. 승인되면 주문을 n8n
+  워크플로우 `[채코치] 플랫폼 결제 주문 알림`(`yqx3fBHIulQgAIyB`, 웹훅
+  `coach-payment-order`)에 전달해 코치에게 주문 메일을 보낸다.
+- 환경변수 (Vercel 대시보드에서 직접 설정, 값은 채팅·파일에 기록하지 않음):
+  `TOSS_CLIENT_KEY`(test_ck_…), `TOSS_SECRET_KEY`(test_sk_…). 테스트 키는
+  developers.tosspayments.com 가입(이메일만으로 가능) 후 API 키 메뉴에서 확인한다.
+  라이브 키로 바꾸면 실전 결제 — 그때는 `testMode`가 자동으로 꺼진다.
+- 테스트 카드: Visa 4242 4242 4242 4242 / Master 5555 5555 5555 4444 /
+  JCB 3530 1113 3330 0000, 유효기간은 임의의 미래 날짜.
+- 주의: 이 결제는 테스트 모드라 실제 돈이 오가지 않는다. 실제 고객 결제는 아직
+  크몽 상품 페이지에서만 받는다. 이 모듈 링크를 크몽 인박스에서 안내하면
+  크몽 직접결제 유도 금지 규정에 걸리니, coach-studio 안에서만 쓴다.
