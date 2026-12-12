@@ -860,7 +860,7 @@ if(recovered)toast('이전 형식의 상태를 기본 시연 데이터로 시작
   </div>
   <div class="row">
     <div><label for="mt-meet">구글 미트 링크</label><input id="mt-meet" type="url" placeholder="https://meet.google.com/xxx-xxxx-xxx"></div>
-    <div><label for="mt-pw">코치 비밀번호</label><input id="mt-pw" type="password" placeholder="비밀번호"></div>
+    <div hidden><label for="mt-pw">코치 비밀번호</label><input id="mt-pw" type="password" placeholder="비밀번호"></div>
   </div>
   <button type="button" id="mt-send">안내 메일 보내기 + 리마인드 예약</button>
   <div id="mt-status"></div>
@@ -874,7 +874,7 @@ if(recovered)toast('이전 형식의 상태를 기본 시연 데이터로 시작
         meet=$('mt-meet').value.trim(),product=$('mt-product').value,pw=$('mt-pw').value;
     var st=$('mt-status');
     if(!name||email.indexOf('@')<0||!when){st.textContent='고객 이름·이메일·세션 일시를 입력해 주세요.';return;}
-    if(!pw){st.textContent='코치 비밀번호를 입력해 주세요.';return;}
+    
     var btn=$('mt-send');btn.disabled=true;st.textContent='등록하고 있어요…';
     fetch('/api/meeting',{method:'POST',headers:{'Content-Type':'application/json'},
       body:JSON.stringify({password:pw,customerName:name,customerEmail:email,
@@ -921,7 +921,7 @@ if(recovered)toast('이전 형식의 상태를 기본 시연 데이터로 시작
     <label style="font-size:13px">고객 이름<input id="lk-name" style="display:block;width:100%;box-sizing:border-box;margin-top:5px;padding:10px;border:1px solid #d5ddd0;border-radius:9px"></label>
     <label style="font-size:13px">고객 이메일<input id="lk-email" type="email" style="display:block;width:100%;box-sizing:border-box;margin-top:5px;padding:10px;border:1px solid #d5ddd0;border-radius:9px"></label>
     <label style="font-size:13px">상품<select id="lk-product" style="display:block;width:100%;box-sizing:border-box;margin-top:5px;padding:10px;border:1px solid #d5ddd0;border-radius:9px"><option>STANDARD</option><option>DELUXE</option><option>PREMIUM</option></select></label>
-    <label style="font-size:13px">코치 비밀번호<input id="lk-pw" type="password" style="display:block;width:100%;box-sizing:border-box;margin-top:5px;padding:10px;border:1px solid #d5ddd0;border-radius:9px"></label>
+    <label style="font-size:13px" hidden>코치 비밀번호<input id="lk-pw" type="password" style="display:block;width:100%;box-sizing:border-box;margin-top:5px;padding:10px;border:1px solid #d5ddd0;border-radius:9px"></label>
   </div>
   <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap">
     <button id="lk-create" style="padding:11px 18px;border:0;border-radius:10px;background:#2f6b4f;color:#fff;font-weight:700;cursor:pointer">링크 발급</button>

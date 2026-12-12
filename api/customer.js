@@ -1,8 +1,8 @@
 // 고객 전용 링크 상태 API
 // GET  /api/customer?t=토큰            -> 고객 본인 상태
-// POST {action:'create', password, name, email, product} -> 코치가 링크 발급
+// POST {action:'create', name, email, product} -> 코치가 링크 발급 (비밀번호 없음, 2026-12-12 사용자 결정)
 // POST {action:'survey', token, answers}                 -> 사전설문 저장
-// POST {action:'list', password}                         -> 코치 콘솔 목록
+// POST {action:'list'}                                   -> 코치 콘솔 목록
 const crypto = require('crypto');
 const db = require('./_db');
 
@@ -29,11 +29,8 @@ module.exports = async (req, res) => {
   }
   if (req.method !== 'POST') return res.status(405).json({ ok: false, error: 'POST만 가능해요.' });
   const b = req.body || {};
-  const coachOk = process.env.COACH_PASSWORD && b.password === process.env.COACH_PASSWORD;
 
   if (b.action === 'create') {
-    if (!process.env.COACH_PASSWORD) return res.status(500).json({ ok: false, error: 'COACH_PASSWORD 환경변수가 설정되지 않았어요.' });
-    if (!coachOk) return res.status(401).json({ ok: false, error: '코치 비밀번호가 맞지 않아요.' });
     const name = String(b.name || '').slice(0, 50).trim();
     const email = String(b.email || '').slice(0, 100).trim();
     if (!name || !email.includes('@')) return res.status(400).json({ ok: false, error: '이름과 이메일을 확인해 주세요.' });
@@ -57,7 +54,6 @@ module.exports = async (req, res) => {
   }
 
   if (b.action === 'list') {
-    if (!coachOk) return res.status(401).json({ ok: false, error: '코치 비밀번호가 맞지 않아요.' });
     const rows = await db.listCustomers(50);
     return res.status(200).json({ ok: true, customers: rows.map((r) => Object.assign(safeRow(r), { token: r.token })) });
   }
