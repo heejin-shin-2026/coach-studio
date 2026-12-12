@@ -2,7 +2,8 @@
 // POST /api/booking-request — { customerName, customerEmail, slotStart }
 // n8n 통합 워크플로 [예약] 섹션이 시간을 잡아두고 코치·고객에게 접수 메일을 보낸다.
 // 확정은 코치가 관리콘솔에서 미팅을 등록할 때 이뤄진다.
-const N8N_URL = 'https://n8n-production-f002.up.railway.app/webhook/coach-booking';
+const db = require('./_db');
+const N8N_URL = 'https://n8n-production-f002.up.railway.app/webhook/' + (process.env.N8N_WEBHOOK_PREFIX || '') + 'coach-booking';
 
 module.exports = async function handler(req, res) {
   res.setHeader('Access-Control-Allow-Origin', '*');
@@ -31,6 +32,16 @@ module.exports = async function handler(req, res) {
     clearTimeout(timer);
     const j = await r.json().catch(() => ({}));
     if (!r.ok) return res.status(502).json({ ok: false, error: '신청 접수에 실패했어요. 잠시 후 다시 시도해 주세요.' });
+    const token = String(body.token || '');
+    if (j.ok && token && db.configured()) {
+      try {
+        await db.updateWhere('token=eq.' + encodeURIComponent(token), {
+          booking_id: j.bookingId || '', slot_start: slotStart,
+          confirmed: !!j.confirmed, meet_link: j.meetLink || '',
+          status: j.confirmed ? '예약 확정' : '예약 신청',
+        });
+      } catch (e) { /* 상태 저장 실패가 신청을 막지 않음 */ }
+    }
     return res.status(200).json({ ok: !!j.ok, when: j.when || '', error: j.error || '', bookingId: j.bookingId || '', confirmed: !!j.confirmed, meetLink: j.meetLink || '' });
   } catch (e) {
     return res.status(502).json({ ok: false, error: '신청 접수에 실패했어요. 잠시 후 다시 시도해 주세요.' });

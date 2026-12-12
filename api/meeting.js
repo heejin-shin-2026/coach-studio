@@ -3,7 +3,7 @@
 // [미팅] 섹션(웹훅 coach-meeting)으로 전달한다. 안내 메일은 즉시,
 // 리마인드(전날·1시간 전)와 노쇼 확인 메일은 n8n이 시간에 맞춰 보낸다.
 // 고객에게 메일을 보내는 엔드포인트라 코치 비밀번호(COACH_PASSWORD 환경변수)로 잠근다.
-const N8N_MEETING_URL = 'https://n8n-production-f002.up.railway.app/webhook/coach-meeting';
+const N8N_MEETING_URL = 'https://n8n-production-f002.up.railway.app/webhook/' + (process.env.N8N_WEBHOOK_PREFIX || '') + 'coach-meeting';
 
 module.exports = async function handler(req, res) {
   res.setHeader('Access-Control-Allow-Origin', '*');

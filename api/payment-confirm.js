@@ -5,7 +5,8 @@
 // 3) 승인되면 주문을 n8n [채코치] 플랫폼 결제 주문 알림 워크플로에 전달한다
 //    (코치에게 주문 메일 발송). 알림 실패가 고객의 결제 완료를 막지는 않는다.
 const TOSS_CONFIRM_URL = 'https://api.tosspayments.com/v1/payments/confirm';
-const N8N_ORDER_URL = 'https://n8n-production-f002.up.railway.app/webhook/coach-payment-order';
+const db = require('./_db');
+const N8N_ORDER_URL = 'https://n8n-production-f002.up.railway.app/webhook/' + (process.env.N8N_WEBHOOK_PREFIX || '') + 'coach-payment-order';
 const PRODUCTS = {
   STANDARD: { price: 76000, name: 'STANDARD (버크만 진단 + 1시간 코칭 1회)' },
   DELUXE: { price: 126000, name: 'DELUXE (버크만 진단 + 총 2시간 코칭 2회)' },
@@ -78,5 +79,13 @@ module.exports = async function handler(req, res) {
     notifyOk = false;
   }
 
+  const token = String(body.token || '');
+  if (token && db.configured()) {
+    try {
+      await db.updateWhere('token=eq.' + encodeURIComponent(token), {
+        paid: true, order_id: orderId, status: '결제 완료',
+      });
+    } catch (e) { /* 상태 저장 실패가 결제를 막지 않음 */ }
+  }
   return res.status(200).json({ ok: true, orderId, productName: product.name, amount, testMode, notifyOk });
 };

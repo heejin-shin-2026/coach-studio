@@ -123,7 +123,8 @@ async function requestPayment() {
   const orderId = 'chae-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 8);
   let bookingId = '';
   try { const bk = JSON.parse(localStorage.getItem('chae-booking') || '{}'); if (bk.email && bk.email.toLowerCase() === email.toLowerCase()) bookingId = bk.bookingId || ''; } catch (e) {}
-  sessionStorage.setItem('chae-pay-order', JSON.stringify({ orderId, productId: p.id, customerName: name, customerEmail: email, customerPhone: phone, bookingId }));
+  let token = ''; try { token = localStorage.getItem('chae-token') || ''; } catch (e) {}
+  sessionStorage.setItem('chae-pay-order', JSON.stringify({ orderId, productId: p.id, customerName: name, customerEmail: email, customerPhone: phone, bookingId, token }));
   const tossPayments = TossPayments(clientKey);
   const payment = tossPayments.payment({ customerKey: TossPayments.ANONYMOUS });
   logStatus('결제창 호출 중…');
@@ -169,7 +170,7 @@ async function confirmPayment() {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       signal: controller.signal,
-      body: JSON.stringify({ paymentKey, orderId, amount: Number(amount), productId: saved.productId, customerName: saved.customerName, customerEmail: saved.customerEmail, customerPhone: saved.customerPhone, bookingId: saved.bookingId || '' }),
+      body: JSON.stringify({ paymentKey, orderId, amount: Number(amount), productId: saved.productId, customerName: saved.customerName, customerEmail: saved.customerEmail, customerPhone: saved.customerPhone, bookingId: saved.bookingId || '', token: saved.token || '' }),
     });
     clearTimeout(timer);
     const j = await r.json();

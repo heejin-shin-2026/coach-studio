@@ -692,7 +692,7 @@ function coachPhaseList(c){const st=phaseState(c),a=st.a,last=st.last;
 document.addEventListener('click',event=>{const btn=event.target.closest('button[type="submit"]');if(!btn)return;const form=btn.closest('form[data-form]');if(!form)return;event.preventDefault();
   if(form.dataset.form==='survey'){const miss=surveyMissing(formObject(form));const box=form.querySelector('.form-error');
     if(miss.length){if(box){box.textContent='필수 항목을 입력해 주세요: '+miss.join(', ');box.hidden=false;}const first=SURVEY_Q.find(q=>miss.includes(q.short||q.label));const el=first&&form.querySelector('[name="'+first.key+'"]');if(el){el.scrollIntoView({behavior:'smooth',block:'center'});el.focus({preventScroll:true});}return;}
-    if(box)box.hidden=true;}
+    if(box)box.hidden=true;if(window.__saveSurveyToServer)window.__saveSurveyToServer(formObject(form));}
   form.dispatchEvent(new Event('submit',{bubbles:true,cancelable:true}));},true);
 /* 대화 화면은 항상 최신 메시지가 보이도록 */
 {const _render=render;render=function(){_render.apply(this,arguments);const l=document.querySelector('.chat-log');if(l)l.scrollTop=l.scrollHeight;};}
@@ -746,7 +746,7 @@ document.addEventListener('click',async event=>{
       if(!bookName||!bookEmail.includes('@')){if(statusEl)statusEl.textContent='이름과 이메일을 확인해 주세요.';break;}
       if(statusEl)statusEl.textContent='신청을 접수하고 있어요…';
       try{
-        const r=await fetch('/api/booking-request',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({customerName:bookName,customerEmail:bookEmail,slotStart:new Date(ui.slot).toISOString()})});
+        const r=await fetch('/api/booking-request',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({customerName:bookName,customerEmail:bookEmail,slotStart:new Date(ui.slot).toISOString(),token:(function(){try{return localStorage.getItem('chae-token')||'';}catch(e){return '';}})()})});
         const j=await r.json().catch(()=>({}));
         if(j&&j.ok){
           try{localStorage.setItem('chae-booking',JSON.stringify({bookingId:j.bookingId||'',email:bookEmail,name:bookName,when:j.when||''}));
@@ -912,6 +912,50 @@ if(recovered)toast('이전 형식의 상태를 기본 시연 데이터로 시작
       .then(function(){loading=false;var w=waiters;waiters=[];w.forEach(function(f){try{f();}catch(e){}});});
   };
   window.__loadAvailability();
+})();
+</script>
+<section id="link-panel" style="max-width:1200px;margin:24px auto;padding:20px;background:#fff;border:1px solid #e3e8dd;border-radius:16px">
+  <h2 style="margin:0 0 6px;font-size:18px">고객 전용 링크 발급</h2>
+  <p style="margin:0 0 14px;font-size:13px;color:#5b6b5f;line-height:1.7">링크를 받은 고객은 다른 기기에서 열어도 본인의 예약·결제·Meet·설문 상태를 확인할 수 있어요.</p>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px">
+    <label style="font-size:13px">고객 이름<input id="lk-name" style="display:block;width:100%;box-sizing:border-box;margin-top:5px;padding:10px;border:1px solid #d5ddd0;border-radius:9px"></label>
+    <label style="font-size:13px">고객 이메일<input id="lk-email" type="email" style="display:block;width:100%;box-sizing:border-box;margin-top:5px;padding:10px;border:1px solid #d5ddd0;border-radius:9px"></label>
+    <label style="font-size:13px">상품<select id="lk-product" style="display:block;width:100%;box-sizing:border-box;margin-top:5px;padding:10px;border:1px solid #d5ddd0;border-radius:9px"><option>STANDARD</option><option>DELUXE</option><option>PREMIUM</option></select></label>
+    <label style="font-size:13px">코치 비밀번호<input id="lk-pw" type="password" style="display:block;width:100%;box-sizing:border-box;margin-top:5px;padding:10px;border:1px solid #d5ddd0;border-radius:9px"></label>
+  </div>
+  <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap">
+    <button id="lk-create" style="padding:11px 18px;border:0;border-radius:10px;background:#2f6b4f;color:#fff;font-weight:700;cursor:pointer">링크 발급</button>
+    <button id="lk-list" style="padding:11px 18px;border:1px solid #c9d8ba;border-radius:10px;background:#eaf0e3;color:#263b31;font-weight:700;cursor:pointer">고객 목록 보기</button>
+  </div>
+  <p id="lk-status" style="font-size:13px;line-height:1.8;color:#41534a"></p>
+  <div id="lk-rows" style="font-size:13px;line-height:1.9"></div>
+</section>
+<script>
+(function(){
+  var pw=document.getElementById('lk-pw');
+  try{pw.value=sessionStorage.getItem('chae-coach-pw')||'';}catch(e){}
+  function status(msg){document.getElementById('lk-status').textContent=msg;}
+  document.getElementById('lk-create').addEventListener('click',function(){
+    try{sessionStorage.setItem('chae-coach-pw',pw.value);}catch(e){}
+    status('발급 중…');
+    fetch('/api/customer',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'create',password:pw.value,name:document.getElementById('lk-name').value,email:document.getElementById('lk-email').value,product:document.getElementById('lk-product').value})})
+      .then(function(r){return r.json();}).then(function(j){
+        if(j&&j.ok){var link=location.origin+j.path;status('발급 완료: '+link);navigator.clipboard&&navigator.clipboard.writeText(link).catch(function(){});}
+        else status('실패: '+((j&&j.error)||'알 수 없는 오류'));
+      }).catch(function(){status('네트워크 오류가 났어요.');});
+  });
+  document.getElementById('lk-list').addEventListener('click',function(){
+    try{sessionStorage.setItem('chae-coach-pw',pw.value);}catch(e){}
+    status('불러오는 중…');
+    fetch('/api/customer',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'list',password:pw.value})})
+      .then(function(r){return r.json();}).then(function(j){
+        if(!(j&&j.ok)){status('실패: '+((j&&j.error)||''));return;}
+        status('고객 '+j.customers.length+'명');
+        document.getElementById('lk-rows').innerHTML=j.customers.map(function(c){
+          return '<div>'+c.name+' ('+c.email+') · '+c.status+' · 결제 '+(c.paid?'완료':'미완료')+' · 설문 '+(c.surveySubmitted?'제출':'미제출')+'<br><a href="'+location.origin+'/client.html?t='+c.token+'" target="_blank" rel="noopener">전용 링크 열기</a></div>';
+        }).join('<hr style="border:0;border-top:1px solid #eef2e8">');
+      }).catch(function(){status('네트워크 오류가 났어요.');});
+  });
 })();
 </script>
 </body>

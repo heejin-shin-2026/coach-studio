@@ -1,1 +1,28 @@
-{"functions": {"api/chat.js": {"maxDuration": 30}, "api/meeting.js": {"maxDuration": 30}, "api/notices.js": {"maxDuration": 30}, "api/payment-confirm.js": {"maxDuration": 30}, "api/availability.js": {"maxDuration": 30}, "api/booking-request.js": {"maxDuration": 30}}}
+{
+  "functions": {
+    "api/chat.js": {
+      "maxDuration": 30
+    },
+    "api/meeting.js": {
+      "maxDuration": 30
+    },
+    "api/notices.js": {
+      "maxDuration": 30
+    },
+    "api/payment-confirm.js": {
+      "maxDuration": 30
+    },
+    "api/availability.js": {
+      "maxDuration": 30
+    },
+    "api/booking-request.js": {
+      "maxDuration": 30
+    },
+    "api/customer.js": {
+      "maxDuration": 30
+    },
+    "api/customer-update.js": {
+      "maxDuration": 30
+    }
+  }
+}

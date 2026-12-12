@@ -692,7 +692,7 @@ function coachPhaseList(c){const st=phaseState(c),a=st.a,last=st.last;
 document.addEventListener('click',event=>{const btn=event.target.closest('button[type="submit"]');if(!btn)return;const form=btn.closest('form[data-form]');if(!form)return;event.preventDefault();
   if(form.dataset.form==='survey'){const miss=surveyMissing(formObject(form));const box=form.querySelector('.form-error');
     if(miss.length){if(box){box.textContent='필수 항목을 입력해 주세요: '+miss.join(', ');box.hidden=false;}const first=SURVEY_Q.find(q=>miss.includes(q.short||q.label));const el=first&&form.querySelector('[name="'+first.key+'"]');if(el){el.scrollIntoView({behavior:'smooth',block:'center'});el.focus({preventScroll:true});}return;}
-    if(box)box.hidden=true;}
+    if(box)box.hidden=true;if(window.__saveSurveyToServer)window.__saveSurveyToServer(formObject(form));}
   form.dispatchEvent(new Event('submit',{bubbles:true,cancelable:true}));},true);
 /* 대화 화면은 항상 최신 메시지가 보이도록 */
 {const _render=render;render=function(){_render.apply(this,arguments);const l=document.querySelector('.chat-log');if(l)l.scrollTop=l.scrollHeight;};}
@@ -746,7 +746,7 @@ document.addEventListener('click',async event=>{
       if(!bookName||!bookEmail.includes('@')){if(statusEl)statusEl.textContent='이름과 이메일을 확인해 주세요.';break;}
       if(statusEl)statusEl.textContent='신청을 접수하고 있어요…';
       try{
-        const r=await fetch('/api/booking-request',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({customerName:bookName,customerEmail:bookEmail,slotStart:new Date(ui.slot).toISOString()})});
+        const r=await fetch('/api/booking-request',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({customerName:bookName,customerEmail:bookEmail,slotStart:new Date(ui.slot).toISOString(),token:(function(){try{return localStorage.getItem('chae-token')||'';}catch(e){return '';}})()})});
         const j=await r.json().catch(()=>({}));
         if(j&&j.ok){
           try{localStorage.setItem('chae-booking',JSON.stringify({bookingId:j.bookingId||'',email:bookEmail,name:bookName,when:j.when||''}));

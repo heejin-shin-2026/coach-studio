@@ -2,7 +2,7 @@
 // POST /api/notices — 고객 이메일로 미팅 안내·리마인드 알림을 조회한다.
 // 알림은 n8n 통합 워크플로 [미팅] 섹션이 메일 발송과 함께 저장하고,
 // 웹훅 coach-notices가 그 이메일의 알림만 돌려준다. 미트 링크는 포함하지 않는다.
-const N8N_NOTICES_URL = 'https://n8n-production-f002.up.railway.app/webhook/coach-notices';
+const N8N_NOTICES_URL = 'https://n8n-production-f002.up.railway.app/webhook/' + (process.env.N8N_WEBHOOK_PREFIX || '') + 'coach-notices';
 
 module.exports = async function handler(req, res) {
   res.setHeader('Access-Control-Allow-Origin', '*');

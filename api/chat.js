@@ -6,7 +6,7 @@
 // 보류 건은 n8n이 코치 메일(zzangparty@gmail.com)로 알린다.
 // 안전 규칙: 가격 흥정·할인 요구·환불·결과 해석·진단 링크는 n8n이 자동 발송하지
 // 않고 보류 + 코치 메일로 넘긴다. 이 브리지는 답만 전달한다.
-const N8N_WEB_URL = 'https://n8n-production-f002.up.railway.app/webhook/kmong-chatbot';
+const N8N_WEB_URL = 'https://n8n-production-f002.up.railway.app/webhook/' + (process.env.N8N_WEBHOOK_PREFIX || '') + 'kmong-chatbot';
 const FALLBACK = '지금 확인이 어려워요. 잠시 후 다시 시도하거나, 크몽 상품 페이지에서 문의해 주세요.';
 
 module.exports = async function handler(req, res) {

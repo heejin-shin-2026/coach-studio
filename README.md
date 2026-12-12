@@ -114,3 +114,8 @@ Vercel 정적 사이트. 프레임워크 없음. GitHub 저장소 연결 후 자
 - 시연 준비 수정 (2026-12-12): pay.html 20초 타임아웃 제거(결제창이 열린
   동안 오류로 뜨던 문제), 예약 ID를 결제에 연결, 결제 완료 시 고객·코치
   화면에 결제 완료 반영(같은 브라우저), 실제 Meet 링크 표시, 문구 정리.
+- 정식 구축 (2026-12-12): 고객 전용 링크(토큰) + Supabase 고객 상태 저장
+  (api/customer.js, api/customer-update.js, api/_db.js), 웹훅 접두사
+  환경변수 N8N_WEBHOOK_PREFIX로 시연 환경 분리. 필요 환경변수:
+  SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, COACH_PASSWORD,
+  CUSTOMER_UPDATE_SECRET. 테이블 SQL은 goals/n8n/files/coach_customers_테이블.sql.
