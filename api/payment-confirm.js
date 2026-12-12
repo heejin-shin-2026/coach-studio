@@ -67,7 +67,7 @@ module.exports = async function handler(req, res) {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         orderId, productId, productName: product.name, amount,
-        method: 'CARD', customerName, customerEmail, customerPhone,
+        method: 'CARD', customerName, customerEmail, customerPhone, bookingId: String(body.bookingId || '').slice(0, 60),
         paymentKey, paidAt: confirmJson.approvedAt || new Date().toISOString(), testMode,
       }),
       signal: controller.signal,

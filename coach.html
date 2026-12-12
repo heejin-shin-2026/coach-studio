@@ -167,6 +167,29 @@
 
 <script>const PAGE_ROLE='coach';</script>
 <script>
+(function(){
+  try{
+    var paid=JSON.parse(localStorage.getItem('chae-paid')||'null');
+    var meet=JSON.parse(localStorage.getItem('chae-meet')||'null');
+    if(!paid&&!meet)return;
+    var key='stride.coaching.demo.v4';
+    var raw=localStorage.getItem(key);
+    if(!raw)return;
+    var s=JSON.parse(raw);
+    if(!s||!Array.isArray(s.clients)||!s.clients.length)return;
+    var email=((paid&&paid.email)||(meet&&meet.email)||'').toLowerCase();
+    var c=s.clients.find(function(x){return x.survey&&x.survey.answers&&String(x.survey.answers.email||'').toLowerCase()===email;})||s.clients[0];
+    if(paid)c.paid=true;
+    if(meet&&meet.meetLink&&Array.isArray(c.appointments)){
+      var a=c.appointments.filter(function(x){return x.status==='scheduled';}).sort(function(x,y){return x.start-y.start;})[0];
+      if(a){a.meet=meet.meetLink;a.meetReal=true;}
+    }
+    localStorage.setItem(key,JSON.stringify(s));
+  }catch(e){}
+})();
+</script>
+
+<script>
 /* 사전 설문 문항 — Google Form '코칭 사전 설문지' 기준 (이름은 고객 기록에 있어 생략) */
 const SURVEY_Q=[
  {key:'email',short:'이메일',group:'기본 정보',label:'이메일 주소',type:'email',required:true,help:'기입해 주신 주소로 진단지가 발송됩니다. 정확하게 기입되었는지 한 번 더 확인해 주세요.'},
@@ -387,7 +410,7 @@ const empty=(title,description='',action='')=>'<div class="empty">'+ico('leaf')+
 const heading=(eyebrow,title,description,actions='')=>'<div class="page-heading"><div><div class="eyebrow">'+h(eyebrow)+'</div><h1>'+h(title)+'</h1>'+(description?'<p>'+h(description)+'</p>':'')+'</div><div class="heading-actions">'+actions+'</div></div>';
 const card=(title,body,aside='',foot='',cls='')=>'<section class="card '+cls+'"><div class="card-head"><div class="card-title"><h2>'+h(title)+'</h2></div>'+aside+'</div><div class="card-body">'+body+'</div>'+(foot?'<div class="card-foot">'+ico('info')+foot+'</div>':'')+'</section>';
 const field=(label,name,value='',options={})=>'<label class="field '+(options.wide?'wide':'')+'"><span class="field-label">'+h(label)+(options.required?'<span class="meta">필수</span>':'')+'</span>'+(options.area?'<textarea name="'+name+'" rows="'+(options.rows||3)+'" maxlength="'+(options.max||5000)+'" '+(options.required?'required':'')+' placeholder="'+h(options.placeholder||'')+'">'+h(value)+'</textarea>':'<input name="'+name+'" type="'+(options.type||'text')+'" value="'+h(value)+'" '+(options.required?'required':'')+' '+(options.min!==undefined?'min="'+options.min+'"':'')+' '+(options.max!==undefined?'max="'+options.max+'"':'')+' '+(options.step?'step="'+options.step+'"':'')+' maxlength="'+(options.maxlength||200)+'" placeholder="'+h(options.placeholder||'')+'">')+(options.help?'<small>'+h(options.help)+'</small>':'')+'</label>';
-const footer=()=>'<footer class="footer"><span>외부 전송 없는 시연 · 고객 데이터는 이 브라우저에서만 사용합니다.<br>문자·Meet·AI 결과는 시연용이며, 실제 로그인이나 고객 인증은 연결되어 있지 않습니다.</span><span class="wordmark">stride.</span></footer>';
+const footer=()=>'<footer class="footer"><span>예약·결제·챗봇·미팅 안내는 실제로 연동되어 있어요.<br>문자 기록과 AI 브리프는 시연용이며, 고객 전용 링크 인증은 준비 중입니다.</span><span class="wordmark">stride.</span></footer>';
 function persist(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(state));storageOK=true;}catch{storageOK=false;}$('storage-warning').hidden=storageOK;$('save-state').textContent=storageOK?'이 브라우저에 저장됨':'임시 상태 · 저장 실패';}
 let toastTimer;
 function toast(message,error=false){$('toast').textContent=message;$('toast').className='toast show'+(error?' error':'');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').classList.remove('show'),error?4500:2800);}
@@ -426,7 +449,7 @@ function coachClients(){return heading('EVERY STEP, TOGETHER','함께하는 고�
 function clientRows(){const list=state.clients.filter(c=>(c.name+' '+c.topic).includes(ui.search));return list.length?list.map(c=>{const a=Model.active(c);return'<tr><td><div class="table-name"><span class="avatar">'+h(c.name[0])+'</span><div><strong>'+h(c.name)+'</strong><small>'+h(c.phone)+'</small></div></div></td><td>'+h(c.topic)+'</td><td>'+badge(stage(c))+'</td><td>'+(a?h(fullTime(a.start)):'<span class="meta">예약 전</span>')+'</td><td>'+button('고객 상세','client-detail',{cid:c.id},'small','chevron')+'</td></tr>';}).join(''):'<tr><td colspan="5">'+empty('검색 결과가 없습니다.')+'</td></tr>';}
 function appointmentCard(c,coach=false){const a=Model.active(c),last=Model.latest(c);if(!a)return'<div class="soft-panel"><strong>'+(last?.status==='completed'?'코칭을 마쳤어요.':last?.status==='cancelled'?'예약이 취소되었습니다.':'아직 예약된 세션이 없어요.')+'</strong><p>가능한 시간 중 편한 일정을 선택해 주세요.</p><div class="actions" style="margin-top:13px">'+button('일정 예약','booking',{cid:c.id},'primary small','calendar')+'</div></div>';
   const late=a.start-state.now<state.settings.leadHours*Model.HOUR;
-  return'<div class="booking-summary"><div class="row">'+badge(a.attendance==='noshow'?'미참석 확인':a.attendance==='present'?'참석 확인':'예약 확정',a.attendance==='noshow'?'amber':'')+'<span class="meta">'+a.duration+'분 · 온라인</span></div><div class="time-large">'+h(fmt(a.start))+'</div><strong>'+clockTime(a.start)+' – '+clockTime(a.start+a.duration*Model.MIN)+'</strong><p>'+h(c.topic)+'</p><div class="meeting-token">Meet · '+h(a.meet)+' '+badge('시연용','outline')+'</div>'+
+  return'<div class="booking-summary"><div class="row">'+badge(a.attendance==='noshow'?'미참석 확인':a.attendance==='present'?'참석 확인':'예약 확정',a.attendance==='noshow'?'amber':'')+'<span class="meta">'+a.duration+'분 · 온라인</span></div><div class="time-large">'+h(fmt(a.start))+'</div><strong>'+clockTime(a.start)+' – '+clockTime(a.start+a.duration*Model.MIN)+'</strong><p>'+h(c.topic)+'</p><div class="meeting-token">Meet · '+(a.meetReal?'<a href="'+h(a.meet)+'" target="_blank" rel="noopener">'+h(a.meet)+'</a> '+badge('실제 링크',''):h(a.meet)+' '+badge('시연용','outline'))+'</div>'+
     (a.joinSignal?note('고객이 입장 의사를 전달했습니다. 실제 참석 여부는 코치가 확인합니다.'):'')+
     (a.diagnosisDecision==='keep'?'<p>진단 미완료 상태를 확인하고 코치가 예약 유지로 결정했습니다.</p>':'')+
     (a.rescheduleRequested?note('일정 변경 확인 중 · '+a.rescheduleRequested,'amber'):'')+
@@ -563,7 +586,7 @@ function phasePrep(c,st){
 
 function phaseTest(c,st){
   const send=prepRow('검사 안내 발송',c.dispatchedAt?'done':c.paid?'coach':'later',c.dispatchedAt?'코치가 버크만 검사 안내를 보냈어요 · '+h(fullTime(c.dispatchedAt)):'결제가 확인되면 코치가 버크만 검사 안내를 이메일로 보내드려요.');
-  const answer=c.diagnosisAt?prepRow('검사 응답','done','완료 알림 전달 · '+h(fullTime(c.diagnosisAt))+'<br>결과 리포트(약 33페이지)는 이메일로 발송돼요.')
+  const answer=c.diagnosisAt?prepRow('검사 응답','done','완료 알림 전달 · '+h(fullTime(c.diagnosisAt))+'<br>결과지는 검사 완료 후 버크만에서 이메일로 자동 발송되어 5분 이내에 받아보실 수 있어요. (맞춤 리포트 약 33페이지)')
     :c.dispatchedAt?prepRow('검사 응답','me','약 30~40분 걸려요. 조용한 환경에서 평소 내 모습대로 응답하고, 다 마치면 아래 버튼을 눌러 주세요.',button('검사를 마쳤어요','diagnosis-done',{cid:c.id},'primary small','check'))
     :prepRow('검사 응답','later','안내를 받으면 온라인으로 혼자 응답해요. 약 30~40분 걸려요.');
   const shared=c.report?.status==='approved'&&c.report.shared?'<details class="mini"><summary>코치가 공유한 브리프 보기</summary><div class="text-content">'+h(c.report.brief)+'</div></details>':'';
@@ -584,7 +607,7 @@ function phaseSession(c,st){const a=st.a;
   else if(inWindow)join=button('Meet 입장하기','join',{cid:c.id},'primary block','arrow');
   else join='<p class="fine">Meet 입장 버튼은 시작 15분 전에 열려요. 전날과 사흘 전에 안내 메시지도 보내드려요.</p>';
   const summary='①에서 예약한 일정 · '+(dday>0?'D-'+dday+' · ':dday===0?'오늘 · ':'')+h(fmt(a.start))+' '+clockTime(a.start)+'–'+clockTime(a.start+a.duration*Model.MIN);
-  return phaseItem(3,st,'코칭 세션',summary,'<div class="meeting-token">Meet · '+h(a.meet)+' '+badge('시연용','outline')+'</div>'+join,'me');}
+  return phaseItem(3,st,'코칭 세션',summary,'<div class="meeting-token">Meet · '+(a.meetReal?'<a href="'+h(a.meet)+'" target="_blank" rel="noopener">'+h(a.meet)+'</a> '+badge('실제 링크',''):h(a.meet)+' '+badge('시연용','outline'))+'</div>'+join,'me');}
 
 
 function chatTeaser(c){const items=chatItems(c),last=items[items.length-1],pending=clientUnread(c);
@@ -726,7 +749,9 @@ document.addEventListener('click',async event=>{
         const r=await fetch('/api/booking-request',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({customerName:bookName,customerEmail:bookEmail,slotStart:new Date(ui.slot).toISOString()})});
         const j=await r.json().catch(()=>({}));
         if(j&&j.ok){
-          if(act({type:'BOOK',cid:ui.bookingClient,start:ui.slot},'예약 신청이 접수됐어요. 코치가 확인한 뒤 안내 메일로 확정해 드릴게요.')){closeModal();if(ui.role==='client')navGo('booking');}
+          try{localStorage.setItem('chae-booking',JSON.stringify({bookingId:j.bookingId||'',email:bookEmail,name:bookName,when:j.when||''}));
+          if(j.meetLink)localStorage.setItem('chae-meet',JSON.stringify({meetLink:j.meetLink,email:bookEmail,when:j.when||''}));}catch(e){}
+          if(act({type:'BOOK',cid:ui.bookingClient,start:ui.slot},j.confirmed?'예약이 확정됐어요. Meet 안내 메일을 보내드렸어요.':'예약 신청이 접수됐어요. 결제하면 예약이 확정되고 Meet 안내 메일이 발송돼요.')){closeModal();if(ui.role==='client')navGo('booking');}
           if(window.__loadAvailability)window.__loadAvailability();
         }else{
           if(statusEl)statusEl.textContent=(j&&j.error)||'신청 접수에 실패했어요. 다른 시간을 선택해 주세요.';

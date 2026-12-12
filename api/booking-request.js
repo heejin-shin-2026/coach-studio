@@ -21,7 +21,7 @@ module.exports = async function handler(req, res) {
 
   try {
     const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 25000);
+    const timer = setTimeout(() => controller.abort(), 28000);
     const r = await fetch(N8N_URL, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -31,7 +31,7 @@ module.exports = async function handler(req, res) {
     clearTimeout(timer);
     const j = await r.json().catch(() => ({}));
     if (!r.ok) return res.status(502).json({ ok: false, error: '신청 접수에 실패했어요. 잠시 후 다시 시도해 주세요.' });
-    return res.status(200).json({ ok: !!j.ok, when: j.when || '', error: j.error || '' });
+    return res.status(200).json({ ok: !!j.ok, when: j.when || '', error: j.error || '', bookingId: j.bookingId || '', confirmed: !!j.confirmed, meetLink: j.meetLink || '' });
   } catch (e) {
     return res.status(502).json({ ok: false, error: '신청 접수에 실패했어요. 잠시 후 다시 시도해 주세요.' });
   }
