@@ -817,6 +817,7 @@ if(recovered)toast('이전 형식의 상태를 기본 시연 데이터로 시작
     <button type="button" data-q="가격정보를 알려주세요">가격정보</button>
     <button type="button" data-q="STANDARD 상품 구성이 어떻게 돼요?">상품 구성</button>
     <button type="button" data-q="코칭은 어떻게 진행돼요?">진행 방식</button>
+    <button type="button" data-q="__notices">미팅 알림</button>
   </div>
   <div id="cb-row">
     <input id="cb-input" type="text" placeholder="궁금한 점을 물어보세요" maxlength="500" autocomplete="off">
@@ -834,9 +835,39 @@ if(recovered)toast('이전 형식의 상태를 기본 시연 데이터로 시작
   function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
   function linkify(s){return esc(s).replace(/(https?:\/\/[^\s<]+)/g,'<a href="$1" target="_blank" rel="noopener">$1</a>');}
   function linkBubble(){var d=document.createElement('div');d.className='m bot';d.innerHTML='코치에게 직접 문의하시려면 <a href="'+GIG+'" target="_blank" rel="noopener">크몽 상품 페이지</a>에서 문의해 주세요.';msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;}
+  var email='',awaitingEmail=false;
+  try{email=localStorage.getItem('stride.chatbot.email')||'';}catch(e){}
+  function seenIds(){try{return JSON.parse(localStorage.getItem('stride.chatbot.notices.seen')||'[]');}catch(e){return[];}}
+  function fetchNotices(manual){
+    if(!email)return;
+    fetch('/api/notices',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:email})})
+      .then(function(r){return r.json();})
+      .then(function(j){
+        var list=(j&&j.notices)||[],seen=seenIds(),fresh=list.filter(function(n){return seen.indexOf(n.id)<0;});
+        fresh.slice().reverse().forEach(function(n){bubble(n.text,'bot');seen.push(n.id);});
+        try{localStorage.setItem('stride.chatbot.notices.seen',JSON.stringify(seen.slice(-50)));}catch(e){}
+        if(manual&&!fresh.length)bubble('새 미팅 알림이 없어요. 세션이 등록되면 이메일과 함께 여기로도 알려드릴게요.','bot');
+      })
+      .catch(function(){if(manual)bubble('알림 조회가 어려워요. 잠시 후 다시 눌러 주세요.','bot');});
+  }
+  function promptEmail(){
+    awaitingEmail=true;
+    bubble('미팅 안내와 리마인드를 여기로도 받으시려면, 신청·결제 시 사용한 이메일을 입력해 주세요.','bot');
+    input.focus();
+  }
   function ask(q){
     q=(q||'').trim();if(!q)return;
+    if(q==='__notices'){if(email)fetchNotices(true);else promptEmail();return;}
     bubble(q,'me');input.value='';
+    if(awaitingEmail){
+      awaitingEmail=false;
+      if(q.indexOf('@')>0){
+        email=q;try{localStorage.setItem('stride.chatbot.email',email);}catch(e){}
+        bubble('등록했어요. 미팅 안내와 리마인드를 여기로도 알려드릴게요.','bot');
+        fetchNotices(true);
+        return;
+      }
+    }
     var t=bubble('확인하고 있어요…','bot typing');
     fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:q,sessionId:sid})})
       .then(function(r){return r.json();})
@@ -853,7 +884,10 @@ if(recovered)toast('이전 형식의 상태를 기본 시연 데이터로 시작
   }
   btn.addEventListener('click',function(){
     opened=!opened;panel.classList.toggle('open',opened);
-    if(opened&&!msgs.children.length)bubble('안녕하세요, 채코치 챗봇이에요. 가격·상품 구성·진행 방식이 궁금하시면 물어보세요.','bot');
+    if(opened&&!msgs.children.length){
+      bubble('안녕하세요, 채코치 챗봇이에요. 가격·상품 구성·진행 방식이 궁금하시면 물어보세요.','bot');
+      if(email)fetchNotices(false);else promptEmail();
+    }else if(opened&&email){fetchNotices(false);}
     if(opened)input.focus();
   });
   send.addEventListener('click',function(){ask(input.value);});
