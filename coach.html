@@ -172,7 +172,7 @@ const SURVEY_Q=[
  {key:'email',short:'이메일',group:'기본 정보',label:'이메일 주소',type:'email',required:true,help:'기입해 주신 주소로 진단지가 발송됩니다. 정확하게 기입되었는지 한 번 더 확인해 주세요.'},
  {key:'gender',short:'성별',group:'기본 정보',label:'성별',type:'radio',options:['남성','여성'],required:true},
  {key:'ageGroup',short:'연령대',group:'기본 정보',label:'연령대',type:'radio',options:['10대','20대 초반','20대 중~후반','30대 초반','30대 중~후반','40대 이상'],required:true},
- {key:'program',short:'프로그램',group:'기본 정보',label:'신청하신 프로그램',type:'radio',options:['Basic A (진단없음, 60분)','Basic B (버크만 진단, 60분)','Basic C (태니지먼트 강점 진단, 60분)','Premium (버크만 + 태니지먼트 강점 진단, 120분)'],required:true},
+ {key:'program',short:'프로그램',group:'기본 정보',label:'신청하신 프로그램',type:'radio',options:['STANDARD (버크만 진단 + 1시간 코칭 1회 + 33페이지 맞춤 리포트)','DELUXE (버크만 진단 + 총 2시간 코칭 2회 + 33페이지 맞춤 리포트)','PREMIUM (버크만 진단 + 총 3시간 코칭 3회 + 33페이지 맞춤 리포트)'],required:true},
  {key:'topics',short:'코칭 주제',group:'코칭 주제',label:'코칭에서 다루고 싶은 주제를 선택해 주세요. (복수 선택 가능, 해당하지 않는 경우 직접 입력)',type:'checkbox',options:['강점','진로/적성','삶의 목표','대인관계','스트레스 관리','자기이해'],other:'topicsOther',required:true},
  {key:'tried',group:'나누고 싶은 이야기',label:'지금까지 이 문제를 해결하기 위해 시도해 본 것이 있다면 간단히 적어주세요.',type:'area'},
  {key:'hardest',group:'나누고 싶은 이야기',label:'이 문제와 관련해 가장 힘들었던 점이 있다면 무엇일까요?',type:'area'},
@@ -235,7 +235,7 @@ const Model = (() => {
     ]};
     const names=[['김민지','커리어 방향 찾기'],['박서연','커리어 전환'],['이지훈','프리랜서 성장'],['최도윤','리더십 코칭'],['정하늘','실행 계획 점검'],['한유진','강점 발견']];
     s.clients=names.map((n,i)=>{const c=createClient('c'+(i+1),...n,'010-0000-'+String(1001+i));c.firstReply=true;c.linkIssued=true;c.createdAt=now;return c;});
-    const sampleAnswers={email:'client@example.com',gender:'여성',ageGroup:'30대 초반',program:'Basic B (버크만 진단, 60분)',topics:'강점, 진로/적성',topicsOther:'',tried:'커리어 관련 책을 읽고 선배와 상담해 봤어요.',hardest:'선택지가 많아 우선순위를 정하기 어려워요.',focus:'다음 커리어 방향을 정하고 싶어요.',expectation:'이번 달에 실천할 첫 단계를 정하고 싶어요.',myEffort:'세션 전에 리포트를 미리 읽어 볼게요.',requestToCoach:''};
+    const sampleAnswers={email:'client@example.com',gender:'여성',ageGroup:'30대 초반',program:'STANDARD (버크만 진단 + 1시간 코칭 1회 + 33페이지 맞춤 리포트)',topics:'강점, 진로/적성',topicsOther:'',tried:'커리어 관련 책을 읽고 선배와 상담해 봤어요.',hardest:'선택지가 많아 우선순위를 정하기 어려워요.',focus:'다음 커리어 방향을 정하고 싶어요.',expectation:'이번 달에 실천할 첫 단계를 정하고 싶어요.',myEffort:'세션 전에 리포트를 미리 읽어 볼게요.',requestToCoach:''};
     function prepared(i,days,hour){const c=s.clients[i];c.survey={draft:copy(sampleAnswers),answers:copy(sampleAnswers),submittedAt:now-HOUR};c.paid=true;c.paidAt=now-HOUR;const a={id:'appt-'+(++s.seq),start:at(dateKey(now+days*DAY),hour),duration:60,status:'scheduled',version:1,meet:'demo-'+c.id+'-'+s.seq,attendance:'unknown',joinSignal:false,diagnosisDecision:null,diagnosisAlert:false,noShowCandidate:false,noShowResolved:false};c.appointments.push(a);return c;}
     prepared(1,2,'11:00');
     const c3=prepared(2,0,'14:00');c3.dispatchedAt=now-HOUR;
