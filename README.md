@@ -102,3 +102,8 @@ Vercel 정적 사이트. 프레임워크 없음. GitHub 저장소 연결 후 자
   접수된다 (n8n [예약] 섹션, 웹훅 coach-availability·coach-booking).
   코치 구글 캘린더 불가 일정은 Railway 환경변수 GOOGLE_ICAL_URL(비공개
   iCal 주소)로 연동한다.
+- 2026-12-12 변경: 하단 '예약 가능 시간' 패널은 제거하고, 예약 모달
+  (코칭 세션 날짜 고르기)이 열릴 때 실제 빈 시간으로 자동 갱신된다.
+  Model.slots가 window.__avail 캐시를 우선 사용하므로 build.py 동기화 시
+  로더 스크립트와 slots·renderBookingBody·bookingModal 패치를 다시 넣어야 한다.
+  모달 예약 확정은 시연 데이터에만 기록되고 실제 신청 메일은 가지 않는다.
