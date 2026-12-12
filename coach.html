@@ -178,8 +178,8 @@
     var s=JSON.parse(raw);
     if(!s||!Array.isArray(s.clients)||!s.clients.length)return;
     var email=((paid&&paid.email)||(meet&&meet.email)||'').toLowerCase();
-    var c=s.clients.find(function(x){return x.survey&&x.survey.answers&&String(x.survey.answers.email||'').toLowerCase()===email;})||s.clients[0];
-    if(paid)c.paid=true;
+    var c=s.clients.find(function(x){return x.survey&&x.survey.answers&&String(x.survey.answers.email||'').toLowerCase()===email;});
+    if(!c)return;if(paid)c.paid=true;
     if(meet&&meet.meetLink&&Array.isArray(c.appointments)){
       var a=c.appointments.filter(function(x){return x.status==='scheduled';}).sort(function(x,y){return x.start-y.start;})[0];
       if(a){a.meet=meet.meetLink;a.meetReal=true;}
@@ -252,7 +252,7 @@ const Model = (() => {
   }
   function seed(){
     const now=baseTime();
-    const s={schema:3,runId:'run-'+Date.now()+'-'+Math.random().toString(36).slice(2,7),seq:100,now,settings:{duration:60,buffer:15,leadHours:24,bookLeadDays:3,surveyHours:48,reminder1:24,reminder2:2,diagnosisHours:24,noShowMin:10,openHour:9,closeHour:18,failNextSms:false},clients:[],sms:[],audit:[],faq:[
+    const s={schema:3,runId:'run-'+Date.now()+'-'+Math.random().toString(36).slice(2,7),seq:100,now,settings:{duration:60,buffer:15,leadHours:24,bookLeadDays:3,surveyHours:24,reminder1:24,reminder2:2,diagnosisHours:24,noShowMin:10,openHour:9,closeHour:18,failNextSms:false},clients:[],sms:[],audit:[],faq:[
       {id:'faq-prep',question:'코칭 전에 무엇을 준비하면 좋을까요?',keywords:'준비물,준비,준비할',answer:'조용히 이야기할 수 있는 공간과 메모할 도구를 준비해 주세요. 미리 작성한 사전 설문과 이번 코칭에서 다루고 싶은 질문을 돌아보시면 도움이 됩니다.',active:true,source:null},
       {id:'faq-online',question:'온라인 코칭은 어떻게 입장하나요?',keywords:'온라인,입장,접속',answer:'나의 여정의 ④ 코칭 세션에서 세션 정보와 Meet 접속 안내를 확인해 주세요. 이번 시연에서는 접속 버튼을 누르면 입장 의사만 코치에게 전달되며 실제 회의는 열리지 않습니다.',active:true,source:null}
     ]};
@@ -273,7 +273,7 @@ const Model = (() => {
   function tasks(s){const list=[];for(const c of s.clients){const a=active(c),last=latest(c);const push=(key,title,detail,kind='normal')=>list.push({id:c.id+':'+key,cid:c.id,title,detail,kind});
     if(!c.firstReply)push('first','① 크몽 첫 문의 응답','크몽에서 직접 응대 후 완료로 표시해 주세요.');
     if(!c.linkIssued)push('link','① 고객 전용 링크 만들기','고객의 예약·설문·문의 페이지를 준비해 주세요.');
-    if(a&&!c.survey.submittedAt&&s.now>a.start-(s.settings.surveyHours??48)*HOUR&&s.now<a.start)push('survey-late','② 사전 설문 마감 경과','고객에게 설문 작성을 다시 안내하거나 세션 일정을 조율해 주세요.','urgent');
+    if(a&&!c.survey.submittedAt&&s.now>a.start-(s.settings.surveyHours??24)*HOUR&&s.now<a.start)push('survey-late','② 사전 설문 마감 경과','고객에게 설문 작성을 다시 안내하거나 세션 일정을 조율해 주세요.','urgent');
     if(a&&!c.paid)push('payment','② 크몽 결제 확인','실제 결제 내역 확인 후 상태를 기록해 주세요.');
     if(c.paid&&!c.dispatchedAt)push('dispatch','③ 버크만 검사 발송','외부에서 직접 발송한 뒤 완료를 기록해 주세요.');
     if(a&&a.diagnosisAlert&&!c.diagnosisAt&&!a.diagnosisDecision)push('diagnosis','③ 검사 마감 경과 · 세션 임박','진행 유지 또는 일정 변경을 코치가 결정해 주세요.','urgent');
@@ -392,7 +392,7 @@ const STORAGE_KEY='stride.coaching.demo.v4';
 try{['stride.coaching.demo.v3','stride.coaching.demo.v3.backup'].forEach(k=>localStorage.removeItem(k));}catch{}
 let storageOK=true, recovered=false;
 let state=(()=>{try{const raw=localStorage.getItem(STORAGE_KEY);if(raw){const s=JSON.parse(raw);if(s.schema===3&&Array.isArray(s.clients)&&Array.isArray(s.sms)&&s.settings&&Array.isArray(s.audit)&&Array.isArray(s.faq))return Model.reconcile(s);recovered=true;}}catch{storageOK=false;}return Model.seed();})();
-const ui={role:PAGE_ROLE,page:PAGE_ROLE==='coach'?'dashboard':'home',client:state.clients[0].id,detail:'overview',inbox:'pending',smsFilter:'all',activity:'sms',search:'',selectedDay:null,slot:null,bookingClient:null,showAllTasks:false,replyDrafts:{},briefDrafts:{},questionDrafts:{},reportTimers:new Map()};
+const ui={role:PAGE_ROLE,page:PAGE_ROLE==='coach'?'dashboard':'home',client:(function(){try{var rc=localStorage.getItem('chae-real-client');return rc&&state.clients.some(function(x){return x.id===rc;})?rc:state.clients[0].id;}catch(e){return state.clients[0].id;}})(),detail:'overview',inbox:'pending',smsFilter:'all',activity:'sms',search:'',selectedDay:null,slot:null,bookingClient:null,showAllTasks:false,replyDrafts:{},briefDrafts:{},questionDrafts:{},reportTimers:new Map()};
 const h=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $=id=>document.getElementById(id);
 const ico=name=>'<svg class="icon" aria-hidden="true"><use href="#i-'+name+'"/></svg>';
@@ -425,7 +425,7 @@ function customerView(id=ui.client){if(PAGE_ROLE==='coach'){persist();window.ope
 function render(){if(ui.role!==PAGE_ROLE){ui.role=PAGE_ROLE;ui.page=PAGE_ROLE==='coach'?'dashboard':'home';}
   if(!clientById(ui.client))ui.client=state.clients[0].id;
   document.querySelectorAll('[data-role]').forEach(b=>{const on=b.dataset.role===ui.role;b.classList.toggle('active',on);b.setAttribute('aria-pressed',String(on));});
-  $('demo-client').innerHTML=state.clients.map(c=>'<option value="'+h(c.id)+'" '+(c.id===ui.client?'selected':'')+'>'+h(c.name)+'</option>').join('');
+  $('demo-client').innerHTML=state.clients.map(c=>'<option value="'+h(c.id)+'" '+(c.id===ui.client?'selected':'')+'>'+h(c.name)+(c.realCustomer?' (실제 연동)':' (데모)')+'</option>').join('');
   $('clock-label').textContent='시연 시간 · '+fullTime(state.now);
   $('app').innerHTML=ui.role==='coach'?coachShell():clientShell();
   document.title=(ui.role==='coach'?'코치 콘솔':'고객 페이지 · '+selectedClient().name)+' — stride';
@@ -579,7 +579,7 @@ function phasePrep(c,st){
   const survey=c.survey.submittedAt
     ?prepRow('사전 설문','done','제출 완료 · '+h(fullTime(c.survey.submittedAt)),'<details class="mini"><summary>답변 수정하기</summary>'+surveyForm(c)+'</details>')
     :prepRow('사전 설문','me','현재 고민과 바라는 변화를 알려 주시면 코치가 미리 살펴봐요.',surveyForm(c));
-  const due=c.survey.submittedAt?'':dueText(deadlineOf(st.a,state.settings.surveyHours??48),'사전 설문 마감');
+  const due=c.survey.submittedAt?'':dueText(deadlineOf(st.a,state.settings.surveyHours??24),'사전 설문 마감');
   const pay=prepRow('결제 확인',c.paid?'done':'coach',c.paid?'크몽 결제 확인 완료':'크몽에서 결제하시면 코치가 확인해요. 이 페이지에서 결제·환불은 진행되지 않아요.');
   const doneCount=[c.survey.submittedAt,c.paid].filter(Boolean).length;
   return phaseItem(1,st,'준비','2가지 중 '+doneCount+'가지 완료',due+survey+pay,c.survey.submittedAt?'coach':'me');}
@@ -665,7 +665,7 @@ function coachPhaseList(c){const st=phaseState(c),a=st.a,last=st.last;
     coachRow('고객 전용 페이지',c.linkIssued?'done':c.firstReply?'coach':'later','고객 페이지 링크를 크몽 채팅으로 보내면 고객이 직접 날짜를 고릅니다.',c.linkIssued?button('링크 복사','client-link',{cid:c.id},'small','copy'):button('링크 만들기','issue-link',{cid:c.id},'small primary'))+
     coachRow('코칭 세션 날짜',a||st.completed?'done':c.linkIssued?'client':'later',a?'<strong>'+h(fullTime(a.start))+'</strong> · 변경·취소는 세션 '+(state.settings.leadHours/24)+'일 전까지 고객이 직접'+(a.rescheduleRequested?'<br>'+ico('info')+' 변경 요청: '+h(a.rescheduleRequested):''):'고객은 오늘부터 '+(state.settings.bookLeadDays??3)+'일 뒤 날짜부터 고를 수 있어요.',a?button('일정 변경','booking',{cid:c.id},a.rescheduleRequested?'small primary':'small','calendar')+button('예약 취소','cancel-booking',{cid:c.id},'small quiet'):(c.linkIssued?button('코치가 대신 예약','booking',{cid:c.id},'small','calendar'):''));
   /* ② 준비 */
-  const surveyDue=deadlineOf(a,state.settings.surveyHours??48);
+  const surveyDue=deadlineOf(a,state.settings.surveyHours??24);
   const r2=coachRow('사전 설문',c.survey.submittedAt?'done':a?(surveyDue&&state.now>surveyDue?'urgent':'client'):'later',c.survey.submittedAt?'제출 완료 · '+h(fullTime(c.survey.submittedAt))+(c.survey.answers?.program?' · '+h(c.survey.answers.program):''):(surveyDue?'마감 '+h(fullTime(surveyDue))+(state.now>surveyDue?' · 마감이 지났어요':''):'예약 후 고객이 작성합니다.'),c.survey.submittedAt?button('설문 응답 보기','detail-tab',{tab:'survey'},'small'):'')+
     coachRow('크몽 결제 확인',c.paid?'done':a?'coach':'later',c.paid?'확인 완료':'크몽 결제 내역을 확인한 뒤 기록해 주세요. 실제 결제·환불은 실행되지 않아요.',c.paid?'':button('결제 확인 기록','pay',{cid:c.id},a?'small primary':'small'));
   /* ③ 버크만 검사 */

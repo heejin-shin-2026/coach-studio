@@ -64,7 +64,7 @@ a{color:#2f6b4f}
   <p>상품: <span id="ok-product"></span></p>
   <p>금액: <b id="ok-amount"></b></p>
   <p>코치가 <b id="ok-email"></b>으로 버크만 진단 링크를 보내드릴게요. 코칭 1일 전까지 진단과 사전설문 작성을 완료해 주세요.</p>
-  <p><a href="./client.html">고객 페이지로 돌아가기</a></p>
+  <p><a id="back-client" href="./client.html">고객 페이지로 돌아가기</a></p><script>try{var _t=localStorage.getItem('chae-token');if(_t)document.getElementById('back-client').href='./client.html?t='+encodeURIComponent(_t);}catch(e){}</script>
 </div>
 
 <div id="step-fail" class="result" hidden>
@@ -119,7 +119,7 @@ async function requestPayment() {
   if (!name) { alert('이름을 입력해 주세요.'); return; }
   if (!email || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { alert('이메일을 정확히 입력해 주세요.'); return; }
   if (!phone) { alert('연락처를 입력해 주세요.'); return; }
-  logStatus('결제 요청 시작… (TossPayments: ' + typeof TossPayments + ', 키: ' + (clientKey ? '있음' : '없음') + ')');
+  
   const orderId = 'chae-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 8);
   let bookingId = '';
   try { const bk = JSON.parse(localStorage.getItem('chae-booking') || '{}'); if (bk.email && bk.email.toLowerCase() === email.toLowerCase()) bookingId = bk.bookingId || ''; } catch (e) {}
@@ -127,7 +127,7 @@ async function requestPayment() {
   sessionStorage.setItem('chae-pay-order', JSON.stringify({ orderId, productId: p.id, customerName: name, customerEmail: email, customerPhone: phone, bookingId, token }));
   const tossPayments = TossPayments(clientKey);
   const payment = tossPayments.payment({ customerKey: TossPayments.ANONYMOUS });
-  logStatus('결제창 호출 중…');
+  
   await payment.requestPayment({
     method: 'CARD',
     amount: { currency: 'KRW', value: p.price },
@@ -209,7 +209,7 @@ if (step === 'success') {
     if (bk.email && !$('customerEmail').value) $('customerEmail').value = bk.email;
     if (bk.when) logStatus('예약하신 일정: ' + bk.when + ' — 결제하면 예약이 확정되고 Meet 안내 메일이 발송돼요.');
   } catch (e) {}
-  $('payBtn').addEventListener('click', () => { requestPayment().catch((e) => { logStatus('결제창 오류: ' + (e && e.name ? e.name : 'Error') + ' / 코드: ' + (e && e.code ? e.code : '(없음)') + ' / ' + (e && e.message ? e.message : '')); alert('결제창을 열 수 없어요. ' + (e && e.message ? e.message : '')); }); });
+  $('payBtn').addEventListener('click', () => { requestPayment().catch((e) => { alert('결제창을 열 수 없어요. ' + (e && e.message ? e.message : '')); }); });
 }
 </script>
 </body>
