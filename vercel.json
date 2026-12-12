@@ -1,1 +1,1 @@
-{"functions":{"api/chat.js":{"maxDuration":30},"api/payment-confirm.js":{"maxDuration":30}}}
+{"functions":{"api/chat.js":{"maxDuration":30},"api/meeting.js":{"maxDuration":30},"api/payment-confirm.js":{"maxDuration":30}}}
