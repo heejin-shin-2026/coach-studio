@@ -97,3 +97,8 @@ Vercel 정적 사이트. 프레임워크 없음. GitHub 저장소 연결 후 자
   저장하고, 고객이 고객 페이지 챗봇에 이메일을 입력하면 그 이메일의 알림만
   말풍선으로 보여준다 (`api/notices.js` → 웹훅 `coach-notices`).
   미트 링크는 챗봇 알림에 넣지 않는다.
+- 예약 가능 시간·신청 (2026-12-12): 고객 페이지 하단 패널이
+  `/api/availability`로 빈 시간만 보여주고, 신청은 `/api/booking-request`로
+  접수된다 (n8n [예약] 섹션, 웹훅 coach-availability·coach-booking).
+  코치 구글 캘린더 불가 일정은 Railway 환경변수 GOOGLE_ICAL_URL(비공개
+  iCal 주소)로 연동한다.
