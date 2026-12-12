@@ -831,6 +831,8 @@ if(recovered)toast('이전 형식의 상태를 기본 시연 데이터로 시작
   var sid='';try{sid=localStorage.getItem('stride.chatbot.session')||'';if(!sid){sid='web-'+Math.random().toString(36).slice(2,10);localStorage.setItem('stride.chatbot.session',sid);}}catch(e){sid='web-'+Math.random().toString(36).slice(2,10);}
   var opened=false;
   function bubble(text,who){var d=document.createElement('div');d.className='m '+who;d.textContent=text;msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;return d;}
+  function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+  function linkify(s){return esc(s).replace(/(https?:\/\/[^\s<]+)/g,'<a href="$1" target="_blank" rel="noopener">$1</a>');}
   function linkBubble(){var d=document.createElement('div');d.className='m bot';d.innerHTML='코치에게 직접 문의하시려면 <a href="'+GIG+'" target="_blank" rel="noopener">크몽 상품 페이지</a>에서 문의해 주세요.';msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;}
   function ask(q){
     q=(q||'').trim();if(!q)return;
@@ -840,7 +842,7 @@ if(recovered)toast('이전 형식의 상태를 기본 시연 데이터로 시작
       .then(function(r){return r.json();})
       .then(function(j){
         t.classList.remove('typing');
-        t.textContent=(j&&j.answer)||'지금 확인이 어려워요. 잠시 후 다시 시도해 주세요.';
+        t.innerHTML=linkify((j&&j.answer)||'지금 확인이 어려워요. 잠시 후 다시 시도해 주세요.');
         if(j&&j.next==='mail')linkBubble();
       })
       .catch(function(){

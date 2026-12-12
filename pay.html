@@ -162,18 +162,26 @@ async function confirmPayment() {
   }
   show('step-processing');
   try {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 25000);
     const r = await fetch('/api/payment-confirm', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
+      signal: controller.signal,
       body: JSON.stringify({ paymentKey, orderId, amount: Number(amount), productId: saved.productId, customerName: saved.customerName, customerEmail: saved.customerEmail, customerPhone: saved.customerPhone }),
     });
+    clearTimeout(timer);
     const j = await r.json();
     if (!r.ok || !j.ok) throw new Error(j.error || ('승인 실패 (' + r.status + ')'));
     sessionStorage.setItem('chae-pay-confirmed', orderId);
     showSuccess(saved, amount);
   } catch (e) {
     show('step-fail');
-    $('fail-msg').textContent = '결제 승인에 실패했어요. ' + e.message + ' 코치에게 문의해 주세요.';
+    if (e && e.name === 'AbortError') {
+      $('fail-msg').textContent = '승인 확인이 늦어지고 있어요. 결제가 완료됐을 수 있으니 다시 결제하지 마시고, 코치에게 문의해 주세요. (주문번호 ' + orderId + ')';
+    } else {
+      $('fail-msg').textContent = '결제 승인에 실패했어요. ' + e.message + ' 코치에게 문의해 주세요.';
+    }
   }
 }
 

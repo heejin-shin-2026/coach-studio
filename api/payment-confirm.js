@@ -38,14 +38,18 @@ module.exports = async function handler(req, res) {
 
   let confirmJson;
   try {
+    const tossController = new AbortController();
+    const tossTimer = setTimeout(() => tossController.abort(), 10000);
     const r = await fetch(TOSS_CONFIRM_URL, {
       method: 'POST',
+      signal: tossController.signal,
       headers: {
         Authorization: 'Basic ' + Buffer.from(secretKey + ':').toString('base64'),
         'Content-Type': 'application/json',
       },
       body: JSON.stringify({ paymentKey, orderId, amount }),
     });
+    clearTimeout(tossTimer);
     confirmJson = await r.json().catch(() => ({}));
     if (!r.ok) {
       return res.status(502).json({ error: '결제 승인에 실패했습니다.', detail: confirmJson.message || ('토스 오류 ' + r.status) });
@@ -57,7 +61,7 @@ module.exports = async function handler(req, res) {
   let notifyOk = false;
   try {
     const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 15000);
+    const timer = setTimeout(() => controller.abort(), 10000);
     const nr = await fetch(N8N_ORDER_URL, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
