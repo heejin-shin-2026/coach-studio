@@ -115,7 +115,7 @@ async function requestPayment() {
   const p = selectedProduct();
   const name = $('customerName').value.trim();
   const email = $('customerEmail').value.trim();
-  const phone = $('customerPhone').value.trim();
+  const phone = $('customerPhone').value.replace(/[^0-9]/g, '');
   if (!name) { alert('이름을 입력해 주세요.'); return; }
   if (!email || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { alert('이메일을 정확히 입력해 주세요.'); return; }
   if (!phone) { alert('연락처를 입력해 주세요.'); return; }
